@@ -86,6 +86,28 @@ body{font-family:"Segoe UI",Calibri,sans-serif}
 .ed-profiles-page .ed-foot{margin-top:0;font-size:23px}
 .ed-profiles-page .ed-actions{margin-top:0}
 .ed-profiles-page .ed-actions button{font-size:21px;padding:9px 15px}
+.ed-numbers,.ed-popcorn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.ed-numbers .ed-item{border-top:5px solid #548375;padding:32px 12px}
+.ed-numbers .ed-item h3{font-family:Georgia,serif;font-size:65px;color:#174f46}
+.ed-popcorn button{min-height:235px;border-radius:6px;border:2px solid #8ba99c;background:#e6eee5;text-align:left;padding:30px;display:grid;gap:10px}
+.ed-popcorn button[aria-pressed="true"]{background:#184941;color:#fffbea;border-color:#184941}
+.ed-popcorn button span{font-size:34px;font-weight:700}
+.ed-popcorn button strong{font-family:Georgia,serif;font-size:64px}
+.ed-popcorn button small{font-size:23px}
+#popcorn-result{font-size:29px;padding:15px 0;min-height:100px}
+.ed-territory{display:grid;grid-template-columns:450px 1fr;gap:29px}
+.territory-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.territory-choices button{border:1px solid #83a094;border-radius:4px;text-align:left;font-size:25px;min-height:82px}
+.territory-choices button[aria-pressed="true"]{background:#184941;color:#fffbea}
+#territory-panel{padding:23px 31px;border:1px solid #97b0a4;background:#e9efe5}
+#territory-panel h3{font-family:Georgia,serif;font-size:47px;margin-bottom:5px}
+#territory-panel p,#territory-panel li,#territory-panel a{font-size:25px;line-height:1.22}
+#territory-panel ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:20px 0}
+#territory-panel li{display:grid;gap:6px;align-content:start;border-top:3px solid #699285;padding-top:12px}
+#territory-panel li span{color:#3d5b54;font-size:22px}
+#territory-panel .territory-idea{margin:14px 0}
+#territory-panel .territory-idea b{display:block;color:#234d42}
+#territory-panel a{color:#114f48;text-underline-offset:4px}
 .ed .ed-sources{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .ed-sources a{display:block;color:#124f48;font-size:23px;padding:15px;border-bottom:1px solid #aac0b2}
 /* Projector controls and the original activity workspace */

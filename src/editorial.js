@@ -1,6 +1,12 @@
 /* Editorial slide layouts. Activity rendering stays in the original engine. */
-const sectionNames = ['Marketing turístico','El visitante','Marketing de servicios','Las 7P','Soportes físicos','Marketing experiencial','Recorrido del visitante','Aplicación empresarial'];
+const sectionNames = ['Tendencias y Nicaragua digital','Marketing turístico','Marketing experiencial','Psicología de la decisión','Cliente y recorrido','Explorador de Carazo'];
 const references = [
+  ['DataReportal · Digital 2027 Nicaragua','https://datareportal.com/reports/digital-2027-nicaragua'],
+  ['Expedia Group · Unpack ’27','https://partner.expediagroup.com/en-us/resources/research-insights/unpack-27-travel-trends'],
+  ['Hilton · 2027 Trends Report','https://stories.hilton.com/releases/2027-trends-release'],
+  ['HBX Group y Tourism Economics · Navigating Tomorrow','https://www.hbxgroup.com/news-room/press-release/hbx-group-and-tourism-economics-forecast-8-growth-international'],
+  ['Simonson y Tversky (1992) · Choice in Context','https://journals.sagepub.com/doi/10.1177/002224379202900301'],
+  ['Soman y Gourville (2001) · Transaction Decoupling','https://journals.sagepub.com/doi/10.1509/jmkr.38.1.30.18828'],
   ['Kotler, Bowen y Baloglu · Marketing for Hospitality and Tourism, 8.ª ed.','https://www.pearson.com/en-us/subject-catalog/p/marketing-for-hospitality-and-tourism/P200000001367/9780137499014'],
   ['Bitner (1992) · Servicescapes','https://journals.sagepub.com/doi/10.1177/002224299205600205'],
   ['Pine y Gilmore (1998) · Welcome to the Experience Economy','https://hbr.org/1998/07/welcome-to-the-experience-economy'],
@@ -15,6 +21,51 @@ const references = [
   ['Descubre Medellín · Colombia','https://descubremedellin.co/es/tours/tour-comuna-13-graffiti/'],
   ['Mindo Bird Watching · Ecuador','https://mindobirdwatching.com/es/tours/avistamiento-aves-choco-andino/']
 ];
+
+// Three resources per municipality, selected from the official municipal sheets and directory.
+const carazoHighlights = {
+  'Diriamba': ['Centro Turístico La Boquita|Costa y gastronomía','Playa Casares|Paisaje costero y comunidad pesquera','Basílica de San Sebastián|Patrimonio religioso'],
+  'Jinotepe': ['Finca La Esperanza|El café y el cacao','Playa Huehuete|Paisaje de costa','Palacio de Bellas Artes|Arte y patrimonio'],
+  'San Marcos': ['Finca El Quebracho|Senderos y prácticas agrícolas','Finca El Girasol|Cacao y naturaleza','Parroquia San Marcos Evangelista|Patrimonio religioso'],
+  'Dolores': ['Parroquia Nuestra Señora de los Dolores|Arquitectura religiosa','Parque Central|Vida comunitaria','El Tope de los Santos|Tradición y encuentros religiosos'],
+  'Santa Teresa': ['Refugio de Vida Silvestre Chacocente|Naturaleza y conservación','Centro Ecoturístico Loma de Viento|Senderos y paisaje rural','Casa de Cultura Camilo Zapata|Cultura y exposiciones'],
+  'La Paz de Carazo': ['Reserva Naturaleza de La Paz|Bosque, senderos y café','Taller de Artesanías Tecolote|Arte y oficios','Parroquia Nuestra Señora de la Paz|Patrimonio religioso'],
+  'El Rosario': ['Cultivos de flores y plantas ornamentales|Agroturismo y paisaje','Parroquia Nuestra Señora del Rosario|Patrimonio religioso','Parque Central|Vida comunitaria'],
+  'La Conquista': ['Santuario Nacional del Señor de Esquipulas|Patrimonio y peregrinación','La Pilita del Señor|Tradición local','Parque Acuático Mimados de la Revolución|Recreación familiar']
+};
+
+function territoryPanel(index) {
+  const [name, theme, slug, idea] = municipalData[index];
+  const resources = carazoHighlights[name].map(item => {
+    const [title, category] = item.split('|');
+    return `<li><strong>${esc(title)}</strong><span>${esc(category)}</span></li>`;
+  }).join('');
+  return `<h3>${esc(name)}</h3><p>${esc(theme)}</p><ul>${resources}</ul><p class="territory-idea"><b>Idea para desarrollar</b> ${esc(idea)}</p><a href="https://www.mapanicaragua.com/${esc(slug)}/" target="_blank" rel="noopener noreferrer">Ficha del municipio en INTUR ↗</a>`;
+}
+
+function territoryExplorer() {
+  const choices = municipalData.map(([name], index)=>`<button data-territory="${index}" aria-pressed="${index===0}" aria-controls="territory-panel">${esc(name)}</button>`).join('');
+  return `<div class="ed-territory"><div class="territory-choices" role="group" aria-label="Municipios de Carazo">${choices}</div><section id="territory-panel" aria-label="Recursos seleccionados" aria-live="polite">${territoryPanel(0)}</section></div>`;
+}
+
+function popcornChoices(items) {
+  const choices = items.map(([name, price, detail], index)=>`<button data-popcorn="${index}" aria-pressed="false" aria-controls="popcorn-result"><span>${esc(name)}</span><strong>${esc(price)}</strong><small>Elegir</small></button>`).join('');
+  return `<div class="ed-popcorn" role="group" aria-label="Tamaños de palomitas">${choices}</div><p id="popcorn-result" aria-live="polite">Elegí un tamaño y compará qué valorás con lo que eligió alguien más.</p>`;
+}
+
+document.addEventListener('click', event => {
+  const territory = event.target.closest('[data-territory]');
+  if (territory) {
+    for (const button of territory.parentElement.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button===territory));
+    $('#territory-panel').innerHTML = territoryPanel(Number(territory.dataset.territory));
+  }
+  const popcorn = event.target.closest('[data-popcorn]');
+  if (popcorn) {
+    for (const button of popcorn.parentElement.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button===popcorn));
+    const [name, , detail] = S[idx].data.items[Number(popcorn.dataset.popcorn)];
+    $('#popcorn-result').textContent = `${name}. ${detail}`;
+  }
+});
 
 function editorialPhoto(key, cover = false) {
   const [url, caption] = pics[key];
@@ -59,16 +110,18 @@ function renderEditorial(slide, slideNumber) {
     body = `<div class="ed-service"><div>${itemsHtml}</div><div class="ed-impact">${esc(foot)}</div></div>`;
   } else if (layout === 'profiles') {
     body = simHTML('profiles');
+  } else if (layout === 'territory') {
+    body = territoryExplorer();
+  } else if (layout === 'popcorn') {
+    body = popcornChoices(items);
   } else {
     body = `<div class="ed-${layout}">${itemsHtml}</div>`;
   }
   const shortcuts = {
-    10: [['persona','Construir cliente ideal']],
-    13: [['seven','Abrir diagnóstico']],
-    30: [['profiles','Explorar los seis referentes']],
-    31: [['territory','Explorar municipios']],
-    37: [['chat','Practicar la atención por WhatsApp']],
-    39: [['plan','Abrir el plan editable']]
+    6: [['chat','Practicar la atención por WhatsApp']],
+    20: [['package','Probar el ejercicio de paquetes']],
+    23: [['persona','Construir mi cliente ideal']],
+    25: [['journey','Practicar el recorrido']]
   };
   const buttons = (shortcuts[slideNumber] || []).map(([key,label]) => {
     const dest = S.findIndex((candidate,i)=>i>=CORE && (candidate.data.kind===key || candidate.type===key));

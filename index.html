@@ -237,6 +237,28 @@ body{font-family:"Segoe UI",Calibri,sans-serif}
 .ed-profiles-page .ed-foot{margin-top:0;font-size:23px}
 .ed-profiles-page .ed-actions{margin-top:0}
 .ed-profiles-page .ed-actions button{font-size:21px;padding:9px 15px}
+.ed-numbers,.ed-popcorn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.ed-numbers .ed-item{border-top:5px solid #548375;padding:32px 12px}
+.ed-numbers .ed-item h3{font-family:Georgia,serif;font-size:65px;color:#174f46}
+.ed-popcorn button{min-height:235px;border-radius:6px;border:2px solid #8ba99c;background:#e6eee5;text-align:left;padding:30px;display:grid;gap:10px}
+.ed-popcorn button[aria-pressed="true"]{background:#184941;color:#fffbea;border-color:#184941}
+.ed-popcorn button span{font-size:34px;font-weight:700}
+.ed-popcorn button strong{font-family:Georgia,serif;font-size:64px}
+.ed-popcorn button small{font-size:23px}
+#popcorn-result{font-size:29px;padding:15px 0;min-height:100px}
+.ed-territory{display:grid;grid-template-columns:450px 1fr;gap:29px}
+.territory-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.territory-choices button{border:1px solid #83a094;border-radius:4px;text-align:left;font-size:25px;min-height:82px}
+.territory-choices button[aria-pressed="true"]{background:#184941;color:#fffbea}
+#territory-panel{padding:23px 31px;border:1px solid #97b0a4;background:#e9efe5}
+#territory-panel h3{font-family:Georgia,serif;font-size:47px;margin-bottom:5px}
+#territory-panel p,#territory-panel li,#territory-panel a{font-size:25px;line-height:1.22}
+#territory-panel ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:20px 0}
+#territory-panel li{display:grid;gap:6px;align-content:start;border-top:3px solid #699285;padding-top:12px}
+#territory-panel li span{color:#3d5b54;font-size:22px}
+#territory-panel .territory-idea{margin:14px 0}
+#territory-panel .territory-idea b{display:block;color:#234d42}
+#territory-panel a{color:#114f48;text-underline-offset:4px}
 .ed .ed-sources{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .ed-sources a{display:block;color:#124f48;font-size:23px;padding:15px;border-bottom:1px solid #aac0b2}
 /* Projector controls and the original activity workspace */
@@ -267,8 +289,14 @@ button[hidden]{display:none!important}
 </style></head><body><div class="deck-viewport"><main id="frame" class="frame deck-stage" aria-label="Presentación de marketing turístico"><section id="slide" class="slide"></section><div class="progress"><span id="progress"></span></div><footer class="footer"><span class="brand">INTUR · CARAZO</span><div class="controls"><button data-action="menu">Índice</button><button data-action="activities">Actividades</button><button data-action="timer">Tiempo <span id="timerSmall"></span></button><button data-action="returnCore" hidden>← Volver a la diapositiva</button><button data-action="full">⛶ Pantalla completa</button></div><div class="controls"><button id="prev" data-action="prev" aria-label="Anterior">←</button><span class="count" id="count" aria-live="polite"></span><button id="next" data-action="next" aria-label="Siguiente">→</button></div></footer><div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div id="dialog" class="dialog"></div></div><div id="toast" class="toast" role="status"></div></main></div><div id="printPlan"></div><script>
 'use strict';
 /* Editorial slide layouts. Activity rendering stays in the original engine. */
-const sectionNames = ['Marketing turístico','El visitante','Marketing de servicios','Las 7P','Soportes físicos','Marketing experiencial','Recorrido del visitante','Aplicación empresarial'];
+const sectionNames = ['Tendencias y Nicaragua digital','Marketing turístico','Marketing experiencial','Psicología de la decisión','Cliente y recorrido','Explorador de Carazo'];
 const references = [
+  ['DataReportal · Digital 2027 Nicaragua','https://datareportal.com/reports/digital-2027-nicaragua'],
+  ['Expedia Group · Unpack ’27','https://partner.expediagroup.com/en-us/resources/research-insights/unpack-27-travel-trends'],
+  ['Hilton · 2027 Trends Report','https://stories.hilton.com/releases/2027-trends-release'],
+  ['HBX Group y Tourism Economics · Navigating Tomorrow','https://www.hbxgroup.com/news-room/press-release/hbx-group-and-tourism-economics-forecast-8-growth-international'],
+  ['Simonson y Tversky (1992) · Choice in Context','https://journals.sagepub.com/doi/10.1177/002224379202900301'],
+  ['Soman y Gourville (2001) · Transaction Decoupling','https://journals.sagepub.com/doi/10.1509/jmkr.38.1.30.18828'],
   ['Kotler, Bowen y Baloglu · Marketing for Hospitality and Tourism, 8.ª ed.','https://www.pearson.com/en-us/subject-catalog/p/marketing-for-hospitality-and-tourism/P200000001367/9780137499014'],
   ['Bitner (1992) · Servicescapes','https://journals.sagepub.com/doi/10.1177/002224299205600205'],
   ['Pine y Gilmore (1998) · Welcome to the Experience Economy','https://hbr.org/1998/07/welcome-to-the-experience-economy'],
@@ -283,6 +311,51 @@ const references = [
   ['Descubre Medellín · Colombia','https://descubremedellin.co/es/tours/tour-comuna-13-graffiti/'],
   ['Mindo Bird Watching · Ecuador','https://mindobirdwatching.com/es/tours/avistamiento-aves-choco-andino/']
 ];
+
+// Three resources per municipality, selected from the official municipal sheets and directory.
+const carazoHighlights = {
+  'Diriamba': ['Centro Turístico La Boquita|Costa y gastronomía','Playa Casares|Paisaje costero y comunidad pesquera','Basílica de San Sebastián|Patrimonio religioso'],
+  'Jinotepe': ['Finca La Esperanza|El café y el cacao','Playa Huehuete|Paisaje de costa','Palacio de Bellas Artes|Arte y patrimonio'],
+  'San Marcos': ['Finca El Quebracho|Senderos y prácticas agrícolas','Finca El Girasol|Cacao y naturaleza','Parroquia San Marcos Evangelista|Patrimonio religioso'],
+  'Dolores': ['Parroquia Nuestra Señora de los Dolores|Arquitectura religiosa','Parque Central|Vida comunitaria','El Tope de los Santos|Tradición y encuentros religiosos'],
+  'Santa Teresa': ['Refugio de Vida Silvestre Chacocente|Naturaleza y conservación','Centro Ecoturístico Loma de Viento|Senderos y paisaje rural','Casa de Cultura Camilo Zapata|Cultura y exposiciones'],
+  'La Paz de Carazo': ['Reserva Naturaleza de La Paz|Bosque, senderos y café','Taller de Artesanías Tecolote|Arte y oficios','Parroquia Nuestra Señora de la Paz|Patrimonio religioso'],
+  'El Rosario': ['Cultivos de flores y plantas ornamentales|Agroturismo y paisaje','Parroquia Nuestra Señora del Rosario|Patrimonio religioso','Parque Central|Vida comunitaria'],
+  'La Conquista': ['Santuario Nacional del Señor de Esquipulas|Patrimonio y peregrinación','La Pilita del Señor|Tradición local','Parque Acuático Mimados de la Revolución|Recreación familiar']
+};
+
+function territoryPanel(index) {
+  const [name, theme, slug, idea] = municipalData[index];
+  const resources = carazoHighlights[name].map(item => {
+    const [title, category] = item.split('|');
+    return `<li><strong>${esc(title)}</strong><span>${esc(category)}</span></li>`;
+  }).join('');
+  return `<h3>${esc(name)}</h3><p>${esc(theme)}</p><ul>${resources}</ul><p class="territory-idea"><b>Idea para desarrollar</b> ${esc(idea)}</p><a href="https://www.mapanicaragua.com/${esc(slug)}/" target="_blank" rel="noopener noreferrer">Ficha del municipio en INTUR ↗</a>`;
+}
+
+function territoryExplorer() {
+  const choices = municipalData.map(([name], index)=>`<button data-territory="${index}" aria-pressed="${index===0}" aria-controls="territory-panel">${esc(name)}</button>`).join('');
+  return `<div class="ed-territory"><div class="territory-choices" role="group" aria-label="Municipios de Carazo">${choices}</div><section id="territory-panel" aria-label="Recursos seleccionados" aria-live="polite">${territoryPanel(0)}</section></div>`;
+}
+
+function popcornChoices(items) {
+  const choices = items.map(([name, price, detail], index)=>`<button data-popcorn="${index}" aria-pressed="false" aria-controls="popcorn-result"><span>${esc(name)}</span><strong>${esc(price)}</strong><small>Elegir</small></button>`).join('');
+  return `<div class="ed-popcorn" role="group" aria-label="Tamaños de palomitas">${choices}</div><p id="popcorn-result" aria-live="polite">Elegí un tamaño y compará qué valorás con lo que eligió alguien más.</p>`;
+}
+
+document.addEventListener('click', event => {
+  const territory = event.target.closest('[data-territory]');
+  if (territory) {
+    for (const button of territory.parentElement.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button===territory));
+    $('#territory-panel').innerHTML = territoryPanel(Number(territory.dataset.territory));
+  }
+  const popcorn = event.target.closest('[data-popcorn]');
+  if (popcorn) {
+    for (const button of popcorn.parentElement.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button===popcorn));
+    const [name, , detail] = S[idx].data.items[Number(popcorn.dataset.popcorn)];
+    $('#popcorn-result').textContent = `${name}. ${detail}`;
+  }
+});
 
 function editorialPhoto(key, cover = false) {
   const [url, caption] = pics[key];
@@ -327,16 +400,18 @@ function renderEditorial(slide, slideNumber) {
     body = `<div class="ed-service"><div>${itemsHtml}</div><div class="ed-impact">${esc(foot)}</div></div>`;
   } else if (layout === 'profiles') {
     body = simHTML('profiles');
+  } else if (layout === 'territory') {
+    body = territoryExplorer();
+  } else if (layout === 'popcorn') {
+    body = popcornChoices(items);
   } else {
     body = `<div class="ed-${layout}">${itemsHtml}</div>`;
   }
   const shortcuts = {
-    10: [['persona','Construir cliente ideal']],
-    13: [['seven','Abrir diagnóstico']],
-    30: [['profiles','Explorar los seis referentes']],
-    31: [['territory','Explorar municipios']],
-    37: [['chat','Practicar la atención por WhatsApp']],
-    39: [['plan','Abrir el plan editable']]
+    6: [['chat','Practicar la atención por WhatsApp']],
+    20: [['package','Probar el ejercicio de paquetes']],
+    23: [['persona','Construir mi cliente ideal']],
+    25: [['journey','Practicar el recorrido']]
   };
   const buttons = (shortcuts[slideNumber] || []).map(([key,label]) => {
     const dest = S.findIndex((candidate,i)=>i>=CORE && (candidate.data.kind===key || candidate.type===key));
@@ -382,19 +457,19 @@ const lectureSlides = [
   {
     "m": 1,
     "title": "Marketing turístico aplicado",
-    "lead": "Diseñar una oferta que el visitante elija, disfrute y recomiende.",
+    "lead": "Cómo lograr que un visitante te elija, disfrute la experiencia y quiera contarla.",
     "type": "editorial",
     "data": {
       "layout": "cover",
       "items": [],
-      "foot": "MSc. Silvio Leonardo Rodríguez Tiffer",
+      "foot": "MSc. Silvio Leonardo Rodríguez Tiffer · Capacitación INTUR",
       "photoKey": "coast"
     }
   },
   {
     "m": 1,
     "title": "La misma playa. Dos razones para elegir.",
-    "lead": "Caso hipotético. Una familia compara dos restaurantes antes de salir.",
+    "lead": "Caso hipotético. Una familia compara dos restaurantes de Carazo antes de salir.",
     "type": "editorial",
     "data": {
       "layout": "compare",
@@ -405,89 +480,168 @@ const lectureSlides = [
         ],
         [
           "Restaurante B",
-          "Muestra el menú, explica el acceso y confirma la mesa en un solo mensaje."
+          "Muestra el menú, explica el acceso y confirma la mesa en un mensaje."
         ]
       ],
-      "foot": "¿Qué incertidumbre podrías reducir hoy en tu negocio?",
+      "foot": "¿Qué restaurante elegirías y qué información te ayudó a decidir?",
       "photoKey": null
     }
   },
   {
     "m": 1,
+    "title": "Tendencias de turismo para 2027",
+    "lead": "Señales internacionales publicadas en 2026. Ideas para poner a prueba en Carazo.",
+    "type": "editorial",
+    "data": {
+      "layout": "grid",
+      "items": [
+        [
+          "Escapadas cortas",
+          "Expedia identifica interés por viajes de una noche. Probá una experiencia de medio día a la que sea fácil llegar."
+        ],
+        [
+          "Viajes que enseñan algo",
+          "Hilton identifica interés por volver con una habilidad o perspectiva nueva. Probá un taller de café o artesanía."
+        ],
+        [
+          "Viajar con más flexibilidad",
+          "Hilton recoge interés por ajustar los planes. Aclará horarios y explicá qué pasa si llueve."
+        ],
+        [
+          "Explorar con ayuda de IA",
+          "HBX y Tourism Economics registran más confianza para buscar y comparar que para reservar con IA. Publicá precios, ubicación y condiciones claras."
+        ]
+      ],
+      "foot": "Fuentes · Expedia Unpack ’27, Hilton 2027 Trends Report y HBX / Tourism Economics.",
+      "photoKey": null
+    }
+  },
+  {
+    "m": 1,
+    "title": "Nicaragua en digital",
+    "lead": "DataReportal · Digital 2027 Nicaragua · corte de octubre y finales de 2026.",
+    "type": "editorial",
+    "data": {
+      "layout": "numbers",
+      "items": [
+        [
+          "4.94 millones",
+          "Personas que usan internet · 69.4 % de la población."
+        ],
+        [
+          "5.17 millones",
+          "Identidades activas en redes sociales · 72.7 % de la población."
+        ],
+        [
+          "7.80 millones",
+          "Conexiones móviles activas · 110 % de la población."
+        ]
+      ],
+      "foot": "Una persona puede tener varias líneas o cuentas. Las tres cifras tienen unidades distintas.",
+      "photoKey": null
+    }
+  },
+  {
+    "m": 1,
+    "title": "Qué medir en cada canal",
+    "lead": "Alcance publicitario potencial estimado en Nicaragua a finales de 2026.",
+    "type": "editorial",
+    "data": {
+      "layout": "numbers",
+      "items": [
+        [
+          "4.00 millones",
+          "Facebook · Meta Ads"
+        ],
+        [
+          "1.40 millones",
+          "Instagram · Meta Ads"
+        ],
+        [
+          "5.17 millones",
+          "TikTok · audiencia estimada de 18 años o más"
+        ]
+      ],
+      "foot": "Las audiencias se superponen y usan criterios distintos. En tu negocio, probá contenido y anotá cuántas consultas terminan en reserva.",
+      "photoKey": null
+    }
+  },
+  {
+    "m": 1,
+    "title": "De un video a una reserva",
+    "lead": "Cada canal resuelve una tarea en el recorrido del cliente.",
+    "type": "editorial",
+    "data": {
+      "layout": "flow",
+      "items": [
+        [
+          "Redes",
+          "Mostrá cómo se vive una experiencia. Usá imágenes reales y una invitación clara."
+        ],
+        [
+          "Google Maps o ficha",
+          "Actualizá ubicación, acceso, horario y teléfono."
+        ],
+        [
+          "WhatsApp",
+          "Respondé con precio total, cupo y condiciones. Confirmá lo acordado."
+        ]
+      ],
+      "foot": "Aplicación en Carazo: enviá un mapa sencillo, referencias para llegar y una respuesta que se pueda leer en el celular.",
+      "photoKey": null
+    }
+  },
+  {
+    "m": 2,
     "title": "¿Qué es el marketing turístico?",
-    "lead": "Conocer al visitante, diseñar una oferta útil, comunicarla y entregar lo prometido.",
+    "lead": "Conocer al visitante, crear una experiencia que valore, comunicarla y cumplir lo ofrecido.",
     "type": "editorial",
     "data": {
       "layout": "flow",
       "items": [
         [
           "Escuchar",
-          "Identificá una necesidad concreta."
+          "¿Qué quiere hacer y qué le preocupa?"
         ],
         [
           "Diseñar",
-          "Adaptá el servicio y su entorno."
+          "¿Qué podemos ofrecerle y entregar bien?"
         ],
         [
           "Comunicar",
-          "Mostrá el beneficio y cómo reservar."
+          "¿Cómo entenderá la oferta y podrá reservar?"
         ],
         [
           "Cumplir",
-          "Entregá la experiencia y recogé opiniones."
+          "¿Qué vivió y qué podemos mejorar?"
         ]
       ],
-      "foot": "Kotler, Bowen y Baloglu · Marketing para turismo y hospitalidad",
+      "foot": "Kotler, Bowen y Baloglu · Marketing for Hospitality and Tourism.",
       "photoKey": null
     }
   },
   {
-    "m": 1,
-    "title": "¿Para qué sirve?",
-    "lead": "Ayuda a atraer al cliente adecuado y a construir una relación que continúa después de la visita.",
-    "type": "editorial",
-    "data": {
-      "layout": "split",
-      "items": [
-        [
-          "Atraer",
-          "Mostrá una propuesta para un público concreto."
-        ],
-        [
-          "Convertir",
-          "Facilitá la consulta y la reserva."
-        ],
-        [
-          "Fidelizar",
-          "Da motivos para volver y recomendar."
-        ]
-      ],
-      "foot": "",
-      "photoKey": "coast"
-    }
-  },
-  {
-    "m": 1,
-    "title": "Marketing, publicidad y ventas",
-    "lead": "Tres tareas conectadas que resuelven problemas distintos.",
+    "m": 2,
+    "title": "¿Por qué importa?",
+    "lead": "Cuando la oferta es clara y el servicio responde, el negocio tiene más oportunidades de ser elegido y recomendado.",
     "type": "editorial",
     "data": {
       "layout": "table",
       "items": [
         [
-          "Marketing",
-          "Define para quién es la oferta y cómo entregarla.",
-          "Un hospedaje prepara una llegada sencilla para familias."
+          "Atraer",
+          "Mostrá una razón concreta para visitarte.",
+          "«Taller de café para grupos pequeños»."
         ],
         [
-          "Publicidad",
-          "Hace visible la oferta ante una audiencia.",
-          "Difunde un anuncio que muestra cómo llegar."
+          "Convertir",
+          "Reducí dudas al momento de reservar.",
+          "Incluí duración, precio y acceso."
         ],
         [
-          "Ventas",
-          "Aclara dudas y concreta una compra o reserva.",
-          "Confirma cupo, precio y condiciones por WhatsApp."
+          "Fidelizar",
+          "Cumplí la promesa y cuidá el cierre.",
+          "Pedí una opinión auténtica y facilitá otra visita."
         ]
       ],
       "foot": "",
@@ -495,511 +649,42 @@ const lectureSlides = [
     }
   },
   {
-    "m": 1,
-    "title": "Antes de publicar, definí la oferta.",
-    "lead": "Una buena propuesta da una razón concreta para elegirte frente a otras opciones.",
+    "m": 2,
+    "title": "Antes de publicar, definí tu propuesta.",
+    "lead": "Elegí un público, una necesidad y una razón para que te elijan.",
     "type": "editorial",
     "data": {
       "layout": "feature",
       "items": [
         [
           "Propuesta de valor",
-          "Para familias que quieren almorzar sin complicaciones, ofrecemos un menú claro y reserva confirmada."
+          "Para familias que quieren almorzar juntas, facilitamos un menú claro, mesa confirmada y acceso explicado."
         ],
         [
           "Posicionamiento",
-          "Es cómo querés que te recuerden al compararte: «el lugar donde reservar en familia es fácil»."
+          "¿Cómo querés que te recuerden? «El lugar donde reservar en familia es fácil»."
         ]
       ],
       "foot": "",
       "photoKey": "coast"
-    }
-  },
-  {
-    "m": 2,
-    "title": "¿Qué busca realmente un turista?",
-    "lead": "Un visitante puede reservar por el mismo servicio que otro y esperar algo completamente distinto.",
-    "type": "editorial",
-    "data": {
-      "layout": "split",
-      "items": [
-        [
-          "Descanso",
-          "Una pareja puede priorizar tranquilidad."
-        ],
-        [
-          "Convivencia",
-          "Una familia puede valorar acceso y comodidad."
-        ],
-        [
-          "Aprendizaje",
-          "Un grupo puede querer hacer algo con sus manos."
-        ]
-      ],
-      "foot": "",
-      "photoKey": "coffee"
-    }
-  },
-  {
-    "m": 2,
-    "title": "Necesidad, deseo y motivación",
-    "lead": "Cada concepto ayuda a explicar por qué una oferta atrae a unas personas más que a otras.",
-    "type": "editorial",
-    "data": {
-      "layout": "flow",
-      "items": [
-        [
-          "Necesidad",
-          "Quiere descansar."
-        ],
-        [
-          "Deseo",
-          "Imagina un almuerzo junto al mar."
-        ],
-        [
-          "Motivación",
-          "Quiere celebrar con su familia."
-        ],
-        [
-          "Decisión",
-          "Compara opciones según precio, tiempo y confianza."
-        ]
-      ],
-      "foot": "",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 2,
-    "title": "Segmentá por lo que buscan",
-    "lead": "Un segmento reúne personas con necesidades o comportamientos parecidos.",
-    "type": "editorial",
-    "data": {
-      "layout": "table",
-      "items": [
-        [
-          "Familias",
-          "Compartir cómodamente.",
-          "Menú, acceso y facilidades claras."
-        ],
-        [
-          "Curiosos culturales",
-          "Aprender de quienes conocen el oficio.",
-          "Taller dirigido por un anfitrión local."
-        ],
-        [
-          "Viajeros de naturaleza",
-          "Explorar y entender un lugar.",
-          "Recorrido que explique duración, dificultad y cuidados."
-        ]
-      ],
-      "foot": "",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 2,
-    "title": "Elegí a tu visitante",
-    "lead": "Un mismo negocio puede diseñar experiencias para distintos visitantes.",
-    "type": "editorial",
-    "data": {
-      "layout": "profiles",
-      "items": [],
-      "foot": "Elegí a quién podés atender bien. Preguntales a tus clientes por qué vinieron, qué compararon y qué dudas tuvieron.",
-      "photoKey": null,
-      "kind": "profiles"
-    }
-  },
-  {
-    "m": 2,
-    "title": "Cómo decide el visitante",
-    "lead": "Detectá el momento en que tu negocio puede facilitar la decisión.",
-    "type": "editorial",
-    "data": {
-      "layout": "flow",
-      "items": [
-        [
-          "Descubre",
-          "Ve una foto, una ficha o una recomendación."
-        ],
-        [
-          "Compara",
-          "Evalúa precio, beneficio y opiniones."
-        ],
-        [
-          "Consulta",
-          "Pregunta por cupo, ubicación o condiciones."
-        ],
-        [
-          "Reserva",
-          "Avanza cuando recibe una respuesta clara y confiable."
-        ]
-      ],
-      "foot": "",
-      "photoKey": null
     }
   },
   {
     "m": 3,
-    "title": "Qué hace distinto a un servicio",
-    "lead": "Cuatro características del servicio turístico y una respuesta para cada una.",
+    "title": "Diseñemos experiencias que deleiten",
+    "lead": "Una buena experiencia cumple la promesa. Un detalle que le importa al visitante puede convertirla en un recuerdo.",
     "type": "editorial",
     "data": {
-      "layout": "grid",
-      "items": [
-        [
-          "Intangibilidad",
-          "No se prueba completo antes de pagar. Mostrá fotos y condiciones reales."
-        ],
-        [
-          "Inseparabilidad",
-          "La atención ocurre con el visitante presente. Prepará al equipo."
-        ],
-        [
-          "Variabilidad",
-          "Puede cambiar según el turno. Acordá mínimos de calidad."
-        ],
-        [
-          "Perecibilidad",
-          "Una noche vacía de ayer ya no se vende. Planificá cupos y turnos."
-        ]
-      ],
-      "foot": "",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 4,
-    "title": "Las 7P del marketing turístico",
-    "lead": "Siete decisiones que conectan la oferta con la experiencia.",
-    "type": "editorial",
-    "data": {
-      "layout": "mix",
-      "items": [
-        [
-          "Producto",
-          "Qué recibe"
-        ],
-        [
-          "Precio",
-          "Cuánto paga"
-        ],
-        [
-          "Plaza",
-          "Dónde compra"
-        ],
-        [
-          "Promoción",
-          "Cómo se entera"
-        ],
-        [
-          "Personas",
-          "Quién atiende"
-        ],
-        [
-          "Procesos",
-          "Cómo se entrega"
-        ],
-        [
-          "Evidencia física",
-          "Qué señales ve"
-        ]
-      ],
-      "foot": "Booms y Bitner · Marketing de servicios",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 4,
-    "title": "Producto. ¿Qué estamos ofreciendo?",
-    "lead": "La oferta reúne lo esencial y los detalles que hacen posible disfrutarlo.",
-    "type": "editorial",
-    "data": {
-      "layout": "feature",
-      "items": [
-        [
-          "Oferta central",
-          "Una caminata guiada."
-        ],
-        [
-          "Lo que la completa",
-          "Información previa, punto de encuentro, pausas y una historia que el visitante pueda recordar."
-        ]
-      ],
-      "foot": "",
+      "layout": "cover",
+      "items": [],
+      "foot": "Marketing experiencial · Carazo",
       "photoKey": "coffee"
     }
   },
   {
-    "m": 4,
-    "title": "Precio. ¿Cuánto vale la experiencia?",
-    "lead": "El visitante compara beneficios con dinero, tiempo y esfuerzo. El negocio debe cubrir sus costos.",
-    "type": "editorial",
-    "data": {
-      "layout": "compare",
-      "items": [
-        [
-          "Definí qué incluye",
-          "Aclará duración, materiales y condiciones antes de cobrar."
-        ],
-        [
-          "Cuidá la contribución",
-          "Restá al precio efectivo el costo variable por visitante. Revisá ese aporte antes de ofrecer un descuento."
-        ]
-      ],
-      "foot": "¿Qué beneficio concreto justifica el precio para tu cliente?",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 4,
-    "title": "Plaza. ¿Cómo nos encuentran y compran?",
-    "lead": "La plaza incluye los canales para encontrar, consultar y reservar el servicio.",
-    "type": "editorial",
-    "data": {
-      "layout": "flow",
-      "items": [
-        [
-          "Encontrar",
-          "Ficha del negocio con horario y ubicación."
-        ],
-        [
-          "Consultar",
-          "WhatsApp o atención presencial con una respuesta clara."
-        ],
-        [
-          "Comprar",
-          "Confirmación de fecha, cupo, precio y condiciones."
-        ]
-      ],
-      "foot": "",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 4,
-    "title": "Promoción. Ayudá a decidir.",
-    "lead": "Una buena comunicación muestra una razón para elegir y el siguiente paso.",
-    "type": "editorial",
-    "data": {
-      "layout": "compare",
-      "items": [
-        [
-          "Mensaje genérico",
-          "«Vení a pasarla bien»."
-        ],
-        [
-          "Mensaje concreto",
-          "«Aprendé a preparar café con la persona que lo cultiva. Consultá horarios y cupos por WhatsApp»."
-        ]
-      ],
-      "foot": "Usá fotos reales y comprobá que lo anunciado esté disponible.",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 4,
-    "title": "Personas. La experiencia tiene rostro.",
-    "lead": "La atención depende de lo que el equipo sabe y puede resolver en el momento.",
-    "type": "editorial",
-    "data": {
-      "layout": "split",
-      "items": [
-        [
-          "Recibir",
-          "Orientá al visitante desde la llegada."
-        ],
-        [
-          "Escuchar",
-          "Confirmá qué necesita y qué le preocupa."
-        ],
-        [
-          "Resolver",
-          "Da al equipo una forma de actuar ante una falla."
-        ]
-      ],
-      "foot": "",
-      "photoKey": "culture"
-    }
-  },
-  {
-    "m": 4,
-    "title": "Procesos. Diseñá una atención repetible.",
-    "lead": "Un proceso claro evita que la calidad dependa de quién esté de turno.",
-    "type": "editorial",
-    "data": {
-      "layout": "flow",
-      "items": [
-        [
-          "Consulta",
-          "Registrá fecha, número de personas y solicitud."
-        ],
-        [
-          "Confirmación",
-          "Explicá qué incluye y cómo llegar."
-        ],
-        [
-          "Llegada",
-          "Una persona recibe y orienta."
-        ],
-        [
-          "Salida",
-          "Agradecé y registrá qué se puede mejorar."
-        ]
-      ],
-      "foot": "",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 4,
-    "title": "Evidencia física. La calidad se puede ver.",
-    "lead": "Son las pistas tangibles que el visitante usa para interpretar la calidad del servicio.",
-    "type": "editorial",
-    "data": {
-      "layout": "feature",
-      "items": [
-        [
-          "Señales de confianza",
-          "Una fachada cuidada, un menú legible y servicios higiénicos limpios."
-        ],
-        [
-          "Decisión",
-          "Revisá si las señales visibles respaldan la promesa de tu negocio."
-        ]
-      ],
-      "foot": "",
-      "photoKey": "coast"
-    }
-  },
-  {
-    "m": 5,
-    "title": "Los soportes físicos también venden",
-    "lead": "Caminá de la calle a la mesa con los ojos de quien visita por primera vez.",
-    "type": "editorial",
-    "data": {
-      "layout": "table",
-      "items": [
-        [
-          "Llegada",
-          "Fachada, entrada, estacionamiento, señalización y accesibilidad.",
-          "¿Se entiende por dónde entrar?"
-        ],
-        [
-          "Permanencia",
-          "Mobiliario, iluminación, vegetación, decoración, limpieza y servicios higiénicos.",
-          "¿Es cómodo y está cuidado?"
-        ],
-        [
-          "Entrega",
-          "Uniformes, menú, vajilla y presentación de alimentos.",
-          "¿Lo que veo confirma lo prometido?"
-        ]
-      ],
-      "foot": "",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 5,
-    "title": "El entorno influye en cómo actuamos",
-    "lead": "Servicescape · Mary Jo Bitner, 1992.",
-    "type": "editorial",
-    "data": {
-      "layout": "service",
-      "items": [
-        [
-          "Ambiente",
-          "Luz, temperatura, música y aromas."
-        ],
-        [
-          "Espacio y función",
-          "Distribución, circulación y mobiliario."
-        ],
-        [
-          "Señales y objetos",
-          "Rótulos, símbolos, decoración y mantenimiento."
-        ]
-      ],
-      "foot": "El entorno puede dar calma, claridad o incomodidad. Eso influye en quedarse, explorar o retirarse.",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 5,
-    "title": "Antes y después. La misma terraza.",
-    "lead": "Comparación ilustrada de un restaurante de playa hipotético.",
-    "type": "editorial",
-    "data": {
-      "layout": "scene",
-      "items": [
-        [
-          "Antes",
-          "Acceso confuso, menú ilegible y mobiliario irregular."
-        ],
-        [
-          "Después",
-          "Entrada señalizada, menú claro, mesas ordenadas y vegetación cuidada."
-        ]
-      ],
-      "foot": "¿Cuál de las mejoras se notaría primero desde la entrada?",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 5,
-    "title": "Mejoras visibles con poco presupuesto",
-    "lead": "Primero resolvé lo que dificulta orientarse, usar el espacio o confiar en el negocio.",
-    "type": "editorial",
-    "data": {
-      "layout": "flow",
-      "items": [
-        [
-          "Ordená",
-          "Despejá el paso y ubicá el mobiliario para circular."
-        ],
-        [
-          "Clarificá",
-          "Poné un menú y rótulos legibles a la vista."
-        ],
-        [
-          "Cuidá",
-          "Asigná limpieza, mantenimiento y revisión de baños."
-        ],
-        [
-          "Verificá",
-          "Pedile a alguien que recorra el lugar y te diga dónde se confundió."
-        ]
-      ],
-      "foot": "",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 6,
-    "title": "Marketing experiencial",
-    "lead": "Diseñar momentos que conectan al visitante con lo que siente, hace y recuerda.",
-    "type": "editorial",
-    "data": {
-      "layout": "feature",
-      "items": [
-        [
-          "Aplicación",
-          "Invitá a elegir un aroma, moler el café y comparar dos preparaciones."
-        ],
-        [
-          "Valor",
-          "La persona entiende el oficio y se lleva algo que puede contar."
-        ]
-      ],
-      "foot": "",
-      "photoKey": "coffee"
-    }
-  },
-  {
-    "m": 6,
+    "m": 3,
     "title": "Del grano a la historia",
-    "lead": "El mismo café puede ofrecer cuatro formas de valor.",
+    "lead": "Una misma actividad puede ofrecer varias formas de valor.",
     "type": "editorial",
     "data": {
       "layout": "flow",
@@ -1014,11 +699,11 @@ const lectureSlides = [
         ],
         [
           "Experiencia",
-          "La persona selecciona, muele y prepara con guía."
+          "El visitante elige, muele y prepara su café con el anfitrión."
         ],
         [
           "Recuerdo",
-          "Se lleva café, una receta y una historia propia."
+          "Se lleva su café, una receta y algo que contar."
         ]
       ],
       "foot": "",
@@ -1026,9 +711,9 @@ const lectureSlides = [
     }
   },
   {
-    "m": 6,
+    "m": 3,
     "title": "Cuatro formas de vivir una experiencia",
-    "lead": "Pine y Gilmore cruzan el tipo de participación con la relación del visitante con el entorno.",
+    "lead": "Pine y Gilmore cruzan la participación con la manera de relacionarse con el entorno.",
     "type": "editorial",
     "data": {
       "layout": "matrix",
@@ -1041,7 +726,7 @@ const lectureSlides = [
         [
           "Educación",
           "Activa · absorción",
-          "Aprender a catar con una persona experta."
+          "Aprender a comparar aromas y sabores."
         ],
         [
           "Estética",
@@ -1051,7 +736,7 @@ const lectureSlides = [
         [
           "Escapismo",
           "Activa · inmersión",
-          "Asumir por un rato el papel de productor."
+          "Participar en el papel de productor durante una parte del proceso."
         ]
       ],
       "foot": "",
@@ -1059,181 +744,264 @@ const lectureSlides = [
     }
   },
   {
-    "m": 6,
+    "m": 3,
     "title": "Los cinco sentidos",
-    "lead": "Elegí señales coherentes con la experiencia y con la comodidad del visitante.",
+    "lead": "Elegí señales coherentes con la experiencia y cómodas para el visitante.",
     "type": "editorial",
     "data": {
       "layout": "mix",
       "items": [
         [
           "Vista",
-          "Ver cómo se prepara el producto"
+          "Mostrá ingredientes y preparación."
         ],
         [
           "Oído",
-          "Escuchar el relato sin música que lo tape"
+          "Contá una historia que el grupo pueda escuchar."
         ],
         [
           "Olfato",
-          "Reconocer el aroma del tostado"
+          "Invitá a reconocer el aroma del café."
         ],
         [
           "Gusto",
-          "Comparar dos preparaciones"
+          "Compará dos preparaciones."
         ],
         [
           "Tacto",
-          "Sentir la textura del grano o la artesanía"
+          "Explorá la textura de un grano o una artesanía."
         ]
       ],
-      "foot": "Schmitt · Marketing experiencial",
+      "foot": "Schmitt · Marketing experiencial.",
       "photoKey": null
     }
   },
   {
-    "m": 6,
-    "title": "Cocreación. El turista participa.",
-    "lead": "La participación aporta valor cuando tiene un propósito y el anfitrión sabe acompañarla.",
+    "m": 3,
+    "title": "Cocrear. Que el visitante deje su sello.",
+    "lead": "La persona participa en una tarea real, con guía y espacio para elegir.",
     "type": "editorial",
     "data": {
       "layout": "compare",
       "items": [
         [
-          "Anfitrión",
-          "Comparte el oficio, prepara materiales y cuida la higiene y seguridad."
+          "El anfitrión prepara",
+          "Organiza materiales, explica el oficio y cuida seguridad e higiene."
         ],
         [
-          "Visitante",
-          "Elige, prueba, prepara y se lleva una creación personal."
+          "El visitante participa",
+          "Prepara una tortilla, selecciona un sabor o termina una pieza con ayuda."
         ]
       ],
-      "foot": "Aplicación posible: preparar tortillas, decorar una máscara o elaborar chocolate con una persona del oficio.",
+      "foot": "Para deleitar, añadí un detalle que tenga sentido: una receta, una historia o su producto terminado.",
       "photoKey": null
     }
   },
   {
-    "m": 6,
-    "title": "Tres referentes internacionales",
-    "lead": "Explorá cómo cada negocio convierte un oficio o un recurso en una experiencia.",
+    "m": 3,
+    "title": "Lo que el visitante ve también vende.",
+    "lead": "Comparación ilustrada de una terraza de playa hipotética.",
     "type": "editorial",
     "data": {
-      "layout": "table",
+      "layout": "scene",
       "items": [
         [
-          "Italia · Nonna Live",
-          "Clases de pasta artesanal impulsadas por Nonna Nerina y Chiara.",
-          "Adaptación posible: preparar tortillas con cocineras locales."
+          "Antes",
+          "Acceso confuso, menú difícil de leer y mesas desordenadas."
         ],
         [
-          "Guatemala · ChocoMuseo",
-          "Taller de chocolate desde el grano.",
-          "Adaptación posible: trabajar el cacao con un productor."
-        ],
-        [
-          "Tailandia · Hang Tueng Farm",
-          "Una jornada familiar con actividades participativas en la finca.",
-          "Adaptación posible: cosechar y preparar una merienda."
+          "Después",
+          "Entrada señalizada, menú claro y espacio cómodo para circular."
         ]
       ],
-      "foot": "",
+      "foot": "¿Qué mejora podría notar una familia apenas llega?",
       "photoKey": null
     }
   },
   {
-    "m": 6,
-    "title": "Diseñá una experiencia en Carazo",
-    "lead": "Ideas para desarrollar con anfitriones y recursos disponibles.",
+    "m": 3,
+    "title": "Elegí a tu visitante",
+    "lead": "Cambiá el perfil para ver qué busca, qué le preocupa y qué experiencias se ofrecen en otros países.",
+    "type": "editorial",
+    "data": {
+      "layout": "profiles",
+      "items": [],
+      "foot": "¿Qué podrías adaptar con los recursos y anfitriones de tu municipio?",
+      "photoKey": null,
+      "kind": "profiles"
+    }
+  },
+  {
+    "m": 3,
+    "title": "Del ejemplo internacional a Carazo",
+    "lead": "Ideas para diseñar con aliados locales.",
     "type": "editorial",
     "data": {
       "layout": "grid",
       "items": [
         [
           "Cocina",
-          "Preparar nacatamales, tortillas, cajetas o melcochas."
+          "Preparar nacatamales, tortillas, cajetas o melcochas con una persona del oficio."
         ],
         [
-          "Oficios y cultura",
-          "Aprender artesanía o pintar máscaras inspiradas en El Güegüense, con participación de sus portadores."
+          "Cultura",
+          "Aprender a pintar una máscara inspirada en El Güegüense con artesanos que compartan su contexto."
         ],
         [
-          "Campo",
-          "Preparar café, elaborar chocolate o participar en una actividad agrícola."
+          "Café y cacao",
+          "Pasar del grano a la taza o preparar chocolate y llevarse una creación."
         ],
         [
           "Costa y naturaleza",
-          "Diseñar una degustación frente al mar o una caminata interpretativa."
+          "Combinar una degustación con una caminata corta y un relato comunitario."
         ]
       ],
-      "foot": "En parejas, elijan una idea. Definan qué hará el visitante y cómo cuidarán la seguridad, la higiene, la accesibilidad y el pago justo.",
+      "foot": "Acordá cupos, acceso, higiene, seguridad y pago justo antes de ofrecer la experiencia.",
       "photoKey": null
     }
   },
   {
-    "m": 7,
-    "title": "El recorrido completo del visitante",
-    "lead": "Usá el recorrido para reconocer fallas que el equipo puede corregir.",
-    "type": "editorial",
-    "data": {
-      "layout": "flow",
-      "items": [
-        [
-          "Antes",
-          "Descubre, compara, consulta y reserva."
-        ],
-        [
-          "Durante",
-          "Llega, participa y evalúa el servicio."
-        ],
-        [
-          "Después",
-          "Recuerda, opina, recomienda o vuelve."
-        ]
-      ],
-      "foot": "¿En qué etapa se pierde más confianza en tu negocio?",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 7,
-    "title": "Antes. Reducí la incertidumbre.",
-    "lead": "Antes de llegar, el visitante juzga con la evidencia que tiene disponible.",
+    "m": 4,
+    "title": "El mejor marketing es el que no parece marketing.",
+    "lead": "Cuando el negocio ayuda a imaginar la visita o a resolver una duda, el mensaje se vuelve útil.",
     "type": "editorial",
     "data": {
       "layout": "compare",
       "items": [
         [
-          "Lo que pregunta",
-          "¿Dónde queda? ¿Qué incluye? ¿Cuánto cuesta? ¿Es adecuado para mi grupo?"
+          "Un anuncio genérico",
+          "«Somos los mejores. Visitános»."
         ],
         [
-          "Lo que confirmás",
-          "Ubicación, horario, acceso, precio final, cupos y condiciones."
+          "Una historia que ayuda",
+          "«Así se prepara nuestro café. Si venís con niños, esta parte del recorrido la pueden hacer juntos»."
         ]
       ],
-      "foot": "Revisá el último mensaje de consulta que quedó sin respuesta clara.",
+      "foot": "Mostrá quién lo hace, qué vivirá el visitante y cómo puede reservar.",
       "photoKey": null
     }
   },
   {
-    "m": 7,
-    "title": "Durante. Cuidá los momentos de verdad.",
-    "lead": "Un momento de verdad es un contacto en el que el visitante se forma una impresión del servicio.",
+    "m": 4,
+    "title": "Neuromarketing aplicado al turismo",
+    "lead": "Ideas de psicología del consumidor para probar y medir en un negocio turístico.",
     "type": "editorial",
     "data": {
-      "layout": "split",
+      "layout": "grid",
       "items": [
         [
-          "Llegada",
-          "Verificá acceso, bienvenida e indicaciones."
+          "Hacé visible la experiencia",
+          "Mostrá una foto fiel del punto de llegada y un video breve de la actividad."
+        ],
+        [
+          "Reducí el esfuerzo",
+          "Organizá precio total, horario y acceso en un mensaje breve."
+        ],
+        [
+          "Dá prueba social real",
+          "Compartí una reseña representativa y respondé las dudas frecuentes."
+        ],
+        [
+          "Volvé concreta la promesa",
+          "En vez de «paquete increíble», decí qué incluye y para cuántas personas."
+        ]
+      ],
+      "foot": "Probá una mejora por vez y observá qué cambia en las consultas y reservas.",
+      "photoKey": null
+    }
+  },
+  {
+    "m": 4,
+    "title": "Paquetes que simplifican la compra",
+    "lead": "Un precio conjunto facilita comprar varios servicios de una vez. Puede hacer menos evidente cuánto corresponde a cada componente.",
+    "type": "editorial",
+    "data": {
+      "layout": "compare",
+      "items": [
+        [
+          "Por separado",
+          "La familia cotiza almuerzo, actividad y transporte por su cuenta."
+        ],
+        [
+          "Paquete hipotético · Costa de Carazo",
+          "Almuerzo y recorrido guiado con un solo precio total. Indicá duración, cupo, inclusiones y si el transporte se cobra aparte."
+        ]
+      ],
+      "foot": "Para armarlo, revisá costos y margen con tus aliados. Soman y Gourville estudiaron cómo el precio conjunto cambia la percepción de sus partes.",
+      "photoKey": null
+    }
+  },
+  {
+    "m": 4,
+    "title": "¿Cuál palomita elegirías?",
+    "lead": "Votá con el grupo. Los precios de cine son hipotéticos.",
+    "type": "editorial",
+    "data": {
+      "layout": "popcorn",
+      "items": [
+        [
+          "Pequeña",
+          "US$ 5.00",
+          "Puede servirte si querés una porción individual o cuidar el gasto."
+        ],
+        [
+          "Mediana",
+          "US$ 6.50",
+          "Puede ser el punto medio si querés más que la pequeña y no necesitás compartir."
+        ],
+        [
+          "Grande",
+          "US$ 7.00",
+          "Cuesta US$ 0.50 más que la mediana. Puede parecer conveniente si querés compartir y la porción extra te sirve."
+        ]
+      ],
+      "foot": "La opción intermedia puede cambiar la comparación. La elección depende de la cantidad, el presupuesto y la situación.",
+      "photoKey": null
+    }
+  },
+  {
+    "m": 4,
+    "title": "Aplicalo a tres ofertas de Carazo",
+    "lead": "Ejemplo hipotético. Compará propuestas por su valor y facilidad de reserva.",
+    "type": "editorial",
+    "data": {
+      "layout": "table",
+      "items": [
+        [
+          "Esencial",
+          "Almuerzo con mesa reservada.",
+          "Para quien quiere comer y seguir su paseo."
         ],
         [
           "Experiencia",
-          "Cumplí horarios, condiciones e higiene."
+          "Almuerzo y demostración culinaria breve.",
+          "Para quien quiere aprender algo del lugar."
         ],
         [
-          "Falla",
-          "Escuchá, corregí y verificá que la solución funcionó."
+          "Para compartir",
+          "Almuerzo y taller guiado para un grupo familiar.",
+          "Para quien busca hacer una actividad juntos."
+        ]
+      ],
+      "foot": "Enseñá qué incluye cada opción y el precio final antes de confirmar.",
+      "photoKey": null
+    }
+  },
+  {
+    "m": 5,
+    "title": "Buyer persona. ¿A quién le hablamos?",
+    "lead": "Es un retrato práctico del tipo de cliente que querés atender. Se construye escuchando a personas reales.",
+    "type": "editorial",
+    "data": {
+      "layout": "feature",
+      "items": [
+        [
+          "Hipótesis de Carazo",
+          "Familia que viaja por el día. Quiere compartir un almuerzo y una actividad corta. Le preocupan el acceso, el costo total y los baños."
+        ],
+        [
+          "Cómo comprobarla",
+          "Preguntá a quienes consultan por qué quieren venir, qué otras opciones compararon y qué hizo fácil o difícil reservar."
         ]
       ],
       "foot": "",
@@ -1241,52 +1009,56 @@ const lectureSlides = [
     }
   },
   {
-    "m": 7,
-    "title": "Después. Convertí la visita en recuerdo.",
-    "lead": "Un buen cierre ayuda a que la persona cuente lo que vivió y sepa cómo regresar.",
+    "m": 5,
+    "title": "Recorrido del comprador",
+    "lead": "Ubicá qué duda o fricción aparece en cada etapa.",
     "type": "editorial",
     "data": {
       "layout": "flow",
       "items": [
         [
-          "Agradecé",
-          "Mencioná un detalle de su experiencia."
+          "Descubre",
+          "Ve un video o recibe una recomendación."
         ],
         [
-          "Invitá a opinar",
-          "Pedí una reseña auténtica y respondé con respeto."
+          "Compara",
+          "Revisa fotos, precio, acceso y opiniones."
         ],
         [
-          "Mantené el vínculo",
-          "Compartí una receta, foto autorizada o invitación con su consentimiento."
+          "Consulta y reserva",
+          "Pregunta por cupo. Necesita una respuesta y confirmación claras."
+        ],
+        [
+          "Vive y recomienda",
+          "Evalúa el servicio y decide si volverá o lo recomendará."
         ]
       ],
-      "foot": "",
+      "foot": "¿En qué etapa perdés más oportunidades?",
       "photoKey": null
     }
   },
   {
-    "m": 7,
-    "title": "Valor, satisfacción y fidelización",
-    "lead": "Cada concepto responde una pregunta distinta.",
+    "m": 5,
+    "title": "Antes, durante y después",
+    "lead": "Una decisión concreta para mejorar cada parte de la visita.",
     "type": "editorial",
     "data": {
       "layout": "table",
       "items": [
         [
-          "Valor percibido",
-          "¿Compensó el dinero, el tiempo y el esfuerzo?",
-          "Aclarar qué incluye ayuda a comparar."
+          "Antes",
+          "Compartí ubicación, precio total, horarios y condiciones de reserva.",
+          "El visitante puede decidir con confianza."
         ],
         [
-          "Satisfacción",
-          "¿Lo vivido cumplió lo que esperaba?",
-          "Una promesa realista facilita cumplirla."
+          "Durante",
+          "Recibí a la persona, cumplí el horario y resolvé dudas o fallas.",
+          "La experiencia coincide con lo ofrecido."
         ],
         [
-          "Fidelización",
-          "¿Quiere volver y lo demuestra cuando puede?",
-          "Registrá visitas repetidas y aprendé de las recomendaciones."
+          "Después",
+          "Agradecé, pedí una opinión auténtica y facilitá volver.",
+          "Recogés información para mejorar."
         ]
       ],
       "foot": "",
@@ -1294,92 +1066,47 @@ const lectureSlides = [
     }
   },
   {
-    "m": 8,
-    "title": "De la publicación a la reserva",
-    "lead": "Asigná a cada canal un trabajo concreto.",
+    "m": 6,
+    "title": "Carazo, municipio por municipio",
+    "lead": "Elegí un municipio para explorar tres recursos y una posible experiencia.",
     "type": "editorial",
     "data": {
-      "layout": "flow",
-      "items": [
-        [
-          "Redes",
-          "Mostrá un beneficio con imagen real y llamada a la acción."
-        ],
-        [
-          "Mapa o ficha",
-          "Mantené horario, acceso y ubicación actualizados."
-        ],
-        [
-          "WhatsApp",
-          "Respondé consultas y confirmá lo acordado."
-        ]
-      ],
-      "foot": "Si hay muchas vistas y pocas reservas, revisá primero dónde se interrumpe el recorrido.",
+      "layout": "territory",
+      "items": [],
+      "foot": "Selección de recursos del Mapa Nacional de Turismo de INTUR. Confirmá acceso, horarios y condiciones con cada anfitrión.",
       "photoKey": null
     }
   },
   {
-    "m": 8,
-    "title": "Medí para tomar decisiones",
-    "lead": "Elegí una señal útil y revisala el mismo día cada semana.",
+    "m": 6,
+    "title": "Convertí un recurso en una experiencia.",
+    "lead": "En parejas, elijan un atractivo de la pantalla anterior y un público al que le interese.",
     "type": "editorial",
     "data": {
-      "layout": "table",
+      "layout": "compare",
       "items": [
         [
-          "Consultas y reservas",
-          "Contá cuántas consultas se convierten en reservas.",
-          "Si preguntan y no reservan, revisá precio, claridad y seguimiento."
+          "Diseñá la visita",
+          "¿Qué va a hacer la persona, con quién y qué se llevará?"
         ],
         [
-          "Ocupación",
-          "Registrá cupos utilizados frente a los disponibles.",
-          "Si sobran cupos, compará días y horarios."
-        ],
-        [
-          "Opiniones y regreso",
-          "Anotá problemas frecuentes y cuántas personas vuelven.",
-          "Corregí una falla y observá si reaparece."
+          "Diseñá la venta",
+          "¿Qué incluye, cómo reservan y qué van a comprobar en las primeras visitas?"
         ]
       ],
-      "foot": "",
+      "foot": "Presenten en un minuto una oferta que su municipio pueda probar con sus recursos.",
       "photoKey": null
     }
   },
   {
-    "m": 8,
-    "title": "Tu plan de marketing en 30 días",
-    "lead": "Una prioridad, una persona responsable y una forma de saber si funcionó.",
-    "type": "editorial",
-    "data": {
-      "layout": "flow",
-      "items": [
-        [
-          "Semana 1",
-          "Elegí cliente y una barrera que podás comprobar."
-        ],
-        [
-          "Semana 2",
-          "Probá una mejora con fecha y responsable."
-        ],
-        [
-          "Semanas 3 y 4",
-          "Revisá un indicador y decidí si mantener, ajustar o cambiar."
-        ]
-      ],
-      "foot": "Ejemplo: confirmar las reservas el mismo día y revisar cada viernes las consultas sin respuesta.",
-      "photoKey": null
-    }
-  },
-  {
-    "m": 8,
-    "title": "¿Qué va a cambiar en tu negocio?",
-    "lead": "Elegí un detalle que tu visitante pueda notar en la próxima visita.",
+    "m": 6,
+    "title": "¿Qué experiencia de Carazo vas a vender?",
+    "lead": "Elegí un recurso, un visitante y un detalle que quiera contar al regresar.",
     "type": "editorial",
     "data": {
       "layout": "closing",
       "items": [],
-      "foot": "Compartí el cambio, quién lo hará y en qué fecha lo van a revisar.",
+      "foot": "INTUR · Instituto Nicaragüense de Turismo",
       "photoKey": "coast"
     }
   }
@@ -1413,7 +1140,7 @@ else if(s.type==='territory')b=`<div class="cards territory compact">${territory
 else if(s.type==='quiz') b='<div id="quizBox"></div>';
 else if(s.type==='sim') b=simHTML(d.kind);
 content=head+`<div class="body">${b}</div>`;}
-el.innerHTML=content;const inCore=idx<CORE;$('#count').textContent=inCore?`${String(idx+1).padStart(2,'0')} / ${CORE}`:`Extra ${idx-CORE+1}/${extras.length}`;$('#progress').style.width=(inCore?(idx+1)/CORE*100:(idx-CORE+1)/extras.length*100)+'%';$('#prev').disabled=idx===0||idx===CORE;$('#next').disabled=idx===CORE-1||idx===S.length-1;if (inCore) idx>0 && storage.set('resume-slide',idx); $('[data-action=returnCore]').hidden=inCore;if(s.type==='sim' || s.data.layout==='profiles')initSim(s.data.kind);if(s.type==='quiz')renderQuiz();}
+el.innerHTML=content;const inCore=idx<CORE;$('#count').textContent=inCore?`${String(idx+1).padStart(2,'0')} / ${CORE}`:`Extra ${idx-CORE+1}/${extras.length}`;$('#progress').style.width=(inCore?(idx+1)/CORE*100:(idx-CORE+1)/extras.length*100)+'%';$('#prev').disabled=idx===0||idx===CORE;$('#next').disabled=idx===CORE-1||idx===S.length-1;if (inCore) idx>0 && storage.set('resume-tourism-2027',idx); $('[data-action=returnCore]').hidden=inCore;if(s.type==='sim' || s.data.layout==='profiles')initSim(s.data.kind);if(s.type==='quiz')renderQuiz();}
 function simHTML(k){switch(k){case'motives':return `<div class="tool"><div class="panel"><span class="tag">Laboratorio del turista</span><p class="micro">Seleccioná hasta 5 prioridades. Esto ayuda a identificar qué experiencia conviene diseñar primero.</p><div class="checkgrid">${touristNeeds.map((x,i)=>`<label class="needOption"><input type="checkbox" id="needpick${i}"><span class="cat">${esc(x[1])}</span><strong>${esc(x[0])}</strong></label>`).join('')}</div><div class="actions"><button data-action="resetSim">Reiniciar ejercicio</button><span class="needCounter" id="needCounter">0 de 5 prioridades</span></div></div>${result('')}</div>`;case'profiles':return `<div class="internationalLab"><section class="profileSide"><div class="labKicker">01 / ELEGÍ UN SEGMENTO</div>${select('profile','Tipo de visitante',profiles.map(x=>x[0]))}<div class="profileFacts" id="profileFacts"></div><p class="profileHint">Adaptá tu oferta al segmento.</p></section><section class="globalSide" id="result" aria-live="polite"></section></div><div class="internationalFoot"><span><b>Referentes internacionales:</b> experiencias reales, adaptables con recursos locales. Las ideas para Carazo son propuestas, no ofertas existentes.</span><button data-action="resetSim">Reiniciar</button></div>`;case'persona':return simWrap(select('segment','Segmento',profiles.map(x=>x[0]))+select('need','Necesidad',['Descansar','Compartir en familia','Aprender','Comer bien','Explorar la naturaleza'])+select('offer','Oferta principal',['Almuerzo frente al mar','Hospedaje tranquilo','Recorrido cultural','Experiencia rural','Degustación local'])+`<div class="field"><label for="personaName">Nombre del negocio (opcional)</label><input id="personaName" placeholder="Mi emprendimiento"></div>`);case'trust':return simWrap(['Fotos reales','Precio e inclusiones','Ubicación y acceso','Condiciones de reserva','Reseñas genuinas'].map((v,i)=>`<label class="checkline"><input type="checkbox" id="trust${i}">${v}</label>`).join(''));case'occupancy':return simWrap(select('unit','Tipo de negocio',['Habitaciones por noche','Mesas por turno'])+range('cap','Unidades disponibles',1,20,10)+range('sold','Unidades vendidas',0,20,4)+range('rate','Tarifa o venta media (C$)',100,2500,1200,50));case'seven':return simWrap(seven.map((x,i)=>range('p'+i,x[0],1,5,3)).join(''));case'value':return simWrap(range('price','Precio (C$)',150,650,350,25)+range('food','Calidad',1,10,7)+range('service','Atención',1,10,8)+range('clean','Limpieza',1,10,7)+range('comfort','Comodidad',1,10,7));case'expect':return simWrap(range('expected','Expectativa creada',1,10,8)+range('actual','Experiencia recibida',1,10,5)+'<div class="feedback">Probá subir la promesa sin mejorar la experiencia.</div>');case'battle':return simWrap(select('visitor','Visitante',['Familia con niños','Pareja que busca descanso','Visitante cultural'])+`<div class="choices"><button class="choice" data-battle="0">A · Patio familiar / sombra y menú infantil</button><button class="choice" data-battle="1">B · Cabaña tranquila / ambiente privado</button><button class="choice" data-battle="2">C · Taller cultural / relato y artesanía</button></div>`);case'package':return simWrap([['Alimentación',280],['Hospedaje',800],['Transporte',200],['Actividad de naturaleza',250],['Experiencia cultural',150]].map((x,i)=>`<label class="checkline"><input type="checkbox" id="pack${i}">${x[0]} <span style="margin-left:auto">${money(x[1])}</span></label>`).join('')+range('markup','Recargo sobre costo (%)',0,50,20));case'journey':return simWrap(select('stage','Etapa del recorrido',journeys.map(x=>x[0]))+`<div class="feedback" id="problem"></div><div class="choices"><button class="choice" data-journey="0">Ignorar el problema</button><button class="choice" id="goodJourney" data-journey="1"></button></div>`);case'chat':return `<div class="tool"><div class="phone"><h3>Consulta de un visitante</h3><div class="bubble">¡Hola! ¿Tienen almuerzo para cuatro este domingo? ¿Cuánto cuesta y cómo llegamos?</div><div class="bubble me" id="reply">Seleccioná una respuesta →</div><div id="chatFeedback" class="feedback">Caso hipotético: restaurante de playa.</div></div><div class="panel"><div class="choices">${['Sí.','Hola, gracias por escribir. ¿A qué hora desean llegar? Les comparto el menú, precios y ubicación; confirmo disponibilidad para cuatro.','Revisen Facebook.'].map((x,i)=>`<button class="choice" data-chat="${i}">${esc(x)}</button>`).join('')}</div><button data-action="resetSim">Reiniciar conversación</button></div></div>`;case'funnel':return simWrap(range('reach','Personas alcanzadas',100,10000,4000,100)+range('interest','Interesadas (% del alcance)',0,100,20)+range('consult','Consultas (% de interesadas)',0,100,25)+range('booking','Reservas (% de consultas)',0,100,20));case'profit':return simWrap(range('baseprice','Precio normal (C$)',100,1000,350,10)+range('cost','Costo variable por cliente (C$)',0,700,180,10)+range('baseclients','Clientes sin promoción',0,200,50)+range('discount','Descuento (%)',0,60,20)+range('promoclients','Clientes con promoción',0,300,70));case'wheel':return `<div class="tool"><div class="panel" style="align-items:center"><div class="wheelWrap"><div class="wheel" id="wheel"></div></div><button class="primary" data-action="spin">Girar ruleta</button><button data-action="resetSim">Reiniciar</button></div>${result('<h3>Pregunta sorpresa</h3><p>Giramos para seleccionar una pregunta al azar.</p><p class="micro">Asigná puntos desde Equipos.</p>')}</div>`;case'plan':return `<div class="panel"><div class="planGrid">${planFields.map((x,i)=>`<div class="field"><label for="plan${i}">${esc(x)}</label>${i===0?`<input id="plan${i}" placeholder="Nombre">`:`<textarea id="plan${i}" placeholder="Escribí una acción concreta"></textarea>`}</div>`).join('')}</div><div class="actions"><button class="primary" data-action="savePlan">Guardar en este navegador</button><button data-action="downloadPlan">Descargar plan (.txt)</button><button data-action="printPlan">Imprimir</button><button data-action="clearPlan">Limpiar</button></div><p class="micro" id="planStatus">El plan se guarda en este navegador; descargalo para conservar una copia.</p></div>`;default:return ''}}
 function initSim(k){const set=c=>html('result',c);let chosen=-1;const update=()=>{switch(k){case'motives':{const selected=touristNeeds.map((x,i)=>$('#needpick'+i)?.checked?{label:x[0],cat:x[1]}:null).filter(Boolean);const total=selected.length;const count={};selected.forEach(x=>count[x.cat]=(count[x.cat]||0)+1);const dominant=Object.entries(count).sort((a,b)=>b[1]-a[1])[0]?.[0]||'Sin definir';const dominantCount=count[dominant]||0;const mood=total===0?['Necesita más claridad','😕','Todavía no sabemos bien qué viene buscando este visitante.'] : total<3?['Va tomando forma','🙂','Ya aparecen pistas útiles, pero aún falta afinar prioridades.'] : total<5?['Turista interesado','😊','La lectura mejora: ya podés empezar a diseñar la experiencia.'] : ['Turista muy feliz','😄','Excelente: ya tenés 5 prioridades claras para enfocar la oferta.'];const advice={Descanso:'Ofrecé tranquilidad, sombra, limpieza, privacidad y comunicación serena.',Convivencia:'Priorizá espacios amplios, comodidad, atención amable y facilidades para grupos o familias.',Descubrimiento:'Sumá relato local, interpretación cultural, guianza y contenido que enseñe algo nuevo.',Naturaleza:'Destacá paisaje, aire libre, seguridad, rutas claras y contacto responsable con el entorno.',Sabores:'Potenciá menú, degustaciones, ingredientes locales e historia detrás de la comida.'}[dominant]||'Seleccioná prioridades para recibir una orientación más concreta.';const mouth=total===0?'M145 165 Q160 154 175 165':total<3?'M142 164 Q160 174 178 164':total<5?'M139 160 Q160 182 181 160':'M136 156 Q160 190 184 156';const eye=total===0?'<circle cx="138" cy="121" r="6" fill="#173f44"/><circle cx="182" cy="121" r="6" fill="#173f44"/>' : '<circle cx="138" cy="119" r="5" fill="#173f44"/><circle cx="182" cy="119" r="5" fill="#173f44"/>' ;const avatar=`<svg viewBox="0 0 320 260" width="190" height="210" aria-label="Turista ilustrado"><ellipse cx="160" cy="228" rx="62" ry="15" fill="#00000018"/><path d="M108 95 C114 57 206 57 212 95 L200 103 L120 103 Z" fill="#f1bb70"/><path d="M122 89 C133 56 187 56 198 89" fill="none" stroke="#ec8061" stroke-width="8" stroke-linecap="round"/><circle cx="160" cy="126" r="46" fill="#f4c89c"/><path d="M114 95 C120 63 200 63 206 95" fill="#f1bb70"/><rect x="110" y="170" width="100" height="58" rx="22" fill="#19a08d"/><path d="M160 170 L182 228 L138 228 Z" fill="#ffffff26"/>${eye}<path d="${mouth}" fill="none" stroke="#173f44" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="139" r="4" fill="#d98a67"/><path d="M112 177 Q90 195 90 222" fill="none" stroke="#f4c89c" stroke-width="14" stroke-linecap="round"/><path d="M208 177 Q230 195 230 222" fill="none" stroke="#f4c89c" stroke-width="14" stroke-linecap="round"/></svg>`;const chips=selected.length?selected.map(x=>`<span>${esc(x.label)}</span>`).join(''):'<span>Sin prioridades seleccionadas</span>';const pct=Math.min(total,5)/5*100;$('#needCounter').textContent=`${total} de 5 prioridades`;set(`<span class="tag">Lectura del visitante</span><div class="avatarWrap"><div class="avatarStage">${avatar}</div><div class="avatarInfo"><div class="moodTag">${mood[1]} ${mood[0]}</div><div class="metric small">${total}/5</div><p>${mood[2]}</p><div class="bar" style="margin-top:8px"><span style="width:${pct}%"></span></div></div></div><h3>Perfil dominante</h3><p><b>${esc(dominant)}</b>${dominant==='Sin definir'?'':' · '+dominantCount+' prioridad(es) asociadas'}</p><p class="miniExplain">${esc(advice)}</p><h3>Prioridades seleccionadas</h3><div class="needPills">${chips}</div><p class="miniExplain">Sugerencia didáctica: con estas prioridades, diseñá primero la experiencia principal y después la comunicación.</p>`);break}case'profiles':{const i=val('profile'),p=profiles[i],c=globalCases[i];html('profileFacts',`<h3>${esc(p[0])}</h3>${[['Busca',p[1]],['Le preocupa',p[2]],['Oferta posible',p[3]]].map(([k,v])=>`<div class="profileFact"><small>${k}</small><p>${esc(v)}</p></div>`).join('')}`);set(`<div class="globalKicker"><span>02 / ¿QUÉ SE HACE A NIVEL MUNDIAL?</span><span>CASO REAL ${String(i+1).padStart(2,'0')} / 06</span></div><div class="globalCase"><button class="caseVisual" data-global-case="${i}" aria-label="Ampliar caso ${esc(c.name)}">${caseImage(c)}<span class="caseView">Explorar caso ↗</span></button><div class="caseCopy"><div class="caseCountry">${esc(c.country)}</div><h3>${esc(c.title)}</h3><p class="caseBusiness">${esc(c.name)}</p><p class="caseSummary">${esc(c.summary)}</p><span class="caseCategory">${esc(c.category)}</span></div></div><div class="globalBottom"><p><b>Estrategia:</b> ${esc(c.strategy)}</p><button data-global-case="${i}">Ver caso y aplicación →</button></div>`);break}case'persona':{const p=profiles[val('segment')][0],n=$('#need').selectedOptions[0].text,o=$('#offer').selectedOptions[0].text,b=$('#personaName').value.trim()||'Mi negocio';set(`<h3>Cliente ideal · hipótesis</h3><div class="metric small">${esc(p)}</div><p>${esc(b)} se dirige a ${esc(p.toLowerCase())} que buscan ${esc(n.toLowerCase())}, ofreciendo ${esc(o.toLowerCase())}.</p><p>Validá esta hipótesis conversando con clientes reales.</p>`);break}case'trust':{const n=Array.from({length:5},(_,i)=>$('#trust'+i).checked).filter(Boolean).length;set(`<h3>Evidencias seleccionadas</h3><div class="metric">${n}/5</div><div class="bar"><span style="width:${n*20}%"></span></div><p>${n===5?'Excelente punto de partida. Verificá que toda la información sea real y actualizada.':'¿Qué incertidumbre queda sin resolver? Agregá evidencias útiles.'}</p>`);break}case'occupancy':{const cap=val('cap');$('#sold').max=cap;if(val('sold')>cap)$('#sold').value=cap;const sold=val('sold'),r=val('rate');['cap','sold','rate'].forEach(x=>out(x,val(x)));set(`<h3>Ocupación</h3><div class="metric">${Math.round(sold/cap*100)}%</div><div class="gridbeds">${Array.from({length:cap},(_,i)=>`<div class="bed ${i<sold?'sold':''}">${val('unit')?'▤':'▰'}</div>`).join('')}</div><p class="legend"><span><i class="dot"></i>Vendidas</span><span><i class="dot empty"></i>Vacías</span></p><div class="minirow"><div><p>Ingreso obtenido</p><div class="metric small">${money(sold*r)}</div></div><div><p>Potencial no captado</p><div class="metric small">${money((cap-sold)*r)}</div></div></div><p class="smalltext">Unidades vacías × tarifa; no representa pérdida contable.</p>`);break}case'seven':{const a=seven.map((x,i)=>({n:x[0],r:x[1],v:val('p'+i)}));a.forEach((x,i)=>out('p'+i,x.v));const avg=a.reduce((n,x)=>n+x.v,0)/7;const weakest=[...a].sort((a,b)=>a.v-b.v).slice(0,2);set(`<h3>Autoevaluación promedio</h3><div class="metric">${avg.toFixed(1)}/5</div>${a.map(x=>`<div style="display:grid;grid-template-columns:145px 1fr 28px;gap:8px;align-items:center;font-size:15px"><span>${x.n}</span><div class="bar"><span style="width:${x.v*20}%"></span></div><b>${x.v}</b></div>`).join('')}<p class="smalltext">Prioridad: ${weakest.map(x=>x.n+': '+x.r).join(' · ')}</p>`);break}case'value':{const keys=['price','food','service','clean','comfort'];keys.forEach(x=>out(x,val(x)));const benefits=(val('food')+val('service')+val('clean')+val('comfort'))/4;const v=benefits/10*100/(val('price')/350);set(`<h3>Índice didáctico de valor</h3><div class="metric">${v.toFixed(0)} pts</div><div class="bar"><span style="width:${clamp(v,0,100)}%"></span></div><p>Beneficio promedio: ${benefits.toFixed(1)}/10.</p><p>${v>=80?'Los beneficios son altos en relación con el precio de referencia.':v>=50?'Revisá los atributos que pueden mejorar.':'El precio pesa mucho frente a los beneficios.'}</p><p class="smalltext">Fórmula: (beneficios/10 × 100) ÷ (precio/350). Puede superar 100. No es una predicción.</p>`);break}case'expect':{const e=val('expected'),a=val('actual'),d=a-e;out('expected',e);out('actual',a);set(`<h3>Brecha de satisfacción</h3><div class="metric">${d>0?'+':''}${d}</div><p style="font-size:33px;font-weight:800">${d<0?'Promesa incumplida':d===0?'Expectativa cumplida':'Expectativa superada'}</p><p>Expectativa · ${e}/10</p><div class="bar"><span style="width:${e*10}%"></span></div><p>Experiencia · ${a}/10</p><div class="bar"><span style="width:${a*10}%"></span></div><p class="smalltext">Experiencia − expectativa. La satisfacción real depende de cada persona.</p>`);break}case'battle':{const v=val('visitor');if(chosen<0)set('<h3>Decidí según el segmento</h3><p>Elegí el negocio que considerás más adecuado. No existe un ganador universal.</p>');else set(`<h3>${chosen===v?'Buen encaje inicial':'Revisemos el encaje'}</h3><div class="metric small">${['Patio familiar','Cabaña tranquila','Taller cultural'][chosen]}</div><p>${['Fortaleza: comodidad familiar. Debilidad: puede ser ruidoso.','Fortaleza: tranquilidad. Debilidad: menos opciones grupales.','Fortaleza: identidad y aprendizaje. Debilidad: requiere coordinación.'][chosen]}</p><p>${chosen===v?'El atributo principal coincide con la necesidad del visitante.':'El segmento podría preferir '+['espacio familiar','privacidad','aprendizaje cultural'][v]+'.'}</p>`);break}case'package':{const cost=[280,800,200,250,150].reduce((s,v,i)=>s+($('#pack'+i).checked?v:0),0),m=val('markup');out('markup',m);set(`<h3>Costo ilustrativo por persona</h3><div class="metric small">${money(cost)}</div><h3>Precio del paquete</h3><div class="metric">${money(cost*(1+m/100))}</div><p>Contribución antes de gastos fijos: ${money(cost*m/100)}.</p><p class="smalltext">Precio = costo × (1 + recargo). Acordá condiciones, capacidad y responsabilidades con cada aliado.</p>`);break}case'journey':{const j=journeys[val('stage')];html('problem',esc(j[1]));$('#goodJourney').textContent=j[2];set('<h3>'+esc(j[0])+'</h3><div class="metric small">¿Qué harías?</div><p>Elegí una solución y analizá su efecto en la confianza del visitante.</p>');break}case'funnel':{const r=val('reach'),i=Math.round(r*val('interest')/100),c=Math.round(i*val('consult')/100),b=Math.round(c*val('booking')/100);['reach','interest','consult','booking'].forEach(x=>out(x,val(x)));set(`<h3>De vistas a reservas</h3><div class="funnel">${[[r,'Alcance'],[i,'Interés'],[c,'Consultas'],[b,'Reservas']].map(([n,t])=>`<div style="width:${34+66*n/r}%">${t} · ${n.toLocaleString('es-NI')}</div>`).join('')}</div><div class="inlineMetric"><div class="metric small">${(b/r*100).toFixed(2)}%</div><span>conversión alcance → reserva</span></div><p class="smalltext">Cada etapa aplica el porcentaje a la anterior y redondea a personas. ¿Dónde mejorarías?</p>`);break}case'profit':{const p=val('baseprice'),c=val('cost'),n=val('baseclients'),d=val('discount'),m=val('promoclients'),pp=p*(1-d/100),base=(p-c)*n,promo=(pp-c)*m;['baseprice','cost','baseclients','discount','promoclients'].forEach(x=>out(x,val(x)));set(`<h3>Contribución total</h3><div class="minirow"><div><p>Sin descuento</p><div class="metric small">${money(base)}</div><p>Ingreso ${money(p*n)}</p></div><div><p>Con descuento</p><div class="metric small">${money(promo)}</div><p>Ingreso ${money(pp*m)}</p></div></div><div class="metric small">${promo-base>=0?'+':''}${money(promo-base)}</div><p>${promo>base?'La promoción aumenta la contribución.':promo===base?'La contribución es igual.':'La promoción reduce la contribución.'} Precio promocional: ${money(pp)}.</p><p class="smalltext">Contribución = (precio efectivo − costo variable) × clientes. No equivale a utilidad neta.</p>`);break}case'plan':break;case'chat':break;case'wheel':break}};
 currentUpdate=update;const fields=[...$('#slide').querySelectorAll('input,select')];if(k!=='plan'){const saved=storage.get('exercise:'+k,{});fields.forEach(e=>{if(e.id in saved){if(e.type==='checkbox')e.checked=Boolean(saved[e.id]);else e.value=saved[e.id]}e.addEventListener('input',()=>{if(k==='battle')chosen=-1;if(k==='motives'&&e.type==='checkbox'&&e.checked){const checked=fields.filter(x=>x.type==='checkbox'&&x.checked).length;if(checked>5){e.checked=false;toast('Elegí un máximo de 5 prioridades.');}}update();storage.set('exercise:'+k,Object.fromEntries(fields.map(x=>[x.id,x.type==='checkbox'?x.checked:x.value])))})})}if(k==='battle')$('#slide').querySelectorAll('[data-battle]').forEach(e=>e.addEventListener('click',()=>{chosen=Number(e.dataset.battle);update()}));if(k==='journey')$('#slide').querySelectorAll('[data-journey]').forEach(e=>e.addEventListener('click',()=>{const good=e.dataset.journey==='1';set(`<h3>${good?'Buena decisión':'Intentá otra opción'}</h3><div class="metric small">${good?'Confianza':'Riesgo'}</div><p>${good?esc(journeys[val('stage')][2])+' ayuda a reducir fricción.':'Ignorar la falla aumenta el riesgo de perder al visitante.'}</p>`)}));if(k==='plan'){const a=storage.get('plan',[]);planFields.forEach((_,i)=>$('#plan'+i).value=a[i]||'');return}if(k!=='wheel'&&k!=='chat')update();}
@@ -1428,7 +1155,7 @@ function activities() {
 let lastCore=0, activityMode=false;
 function menu() {
   const links=sectionNames.map((name,i)=>`<button data-jump="${lectureSlides.findIndex(slide=>slide.m===i+1)}">${esc(name)}</button>`).join('');
-  const previous=storage.get('resume-slide',0);
+  const previous=storage.get('resume-tourism-2027',0);
   const resume=previous>0 ? `<button data-jump="${previous}">Continuar desde la diapositiva ${previous+1}</button>` : '';
   openDialog('Índice',`<div class="menu">${links}${resume}<button data-action="sources">Fuentes consultadas</button></div><p class="micro">Flechas o espacio para avanzar · F para pantalla completa · Esc para cerrar.</p>`);
 }

@@ -13,6 +13,8 @@ source = args.base.read_text(encoding='utf-8-sig')
 
 slides = []
 for line in (here / 'slides.txt').read_text(encoding='utf-8').splitlines():
+    if not line.strip():
+        continue
     section, layout, title, lead, *parts = line.split('|')
     items = [part.split('~') for part in parts if '~' in part]
     footer = [part for part in parts if '~' not in part and part not in ('coast','coffee','culture')]
@@ -21,7 +23,7 @@ for line in (here / 'slides.txt').read_text(encoding='utf-8').splitlines():
                        data=dict(layout=layout,items=items,foot=' '.join(footer),photoKey=photo)))
     if layout == 'profiles':
         slides[-1]['data']['kind'] = 'profiles'
-assert len(slides) == 40
+assert len(slides) == 28
 
 start = source.index("const modules=")
 end = source.index("const pics=",start)
@@ -82,7 +84,7 @@ s = s[:start] + '''function activities() {
 let lastCore=0, activityMode=false;
 function menu() {
   const links=sectionNames.map((name,i)=>`<button data-jump="${lectureSlides.findIndex(slide=>slide.m===i+1)}">${esc(name)}</button>`).join('');
-  const previous=storage.get('resume-slide',0);
+  const previous=storage.get('resume-tourism-2027',0);
   const resume=previous>0 ? `<button data-jump="${previous}">Continuar desde la diapositiva ${previous+1}</button>` : '';
   openDialog('Índice',`<div class="menu">${links}${resume}<button data-action="sources">Fuentes consultadas</button></div><p class="micro">Flechas o espacio para avanzar · F para pantalla completa · Esc para cerrar.</p>`);
 }
@@ -92,7 +94,7 @@ s = s.replace("case'plan':go(S.findIndex(x=>x.type==='sim'&&x.data.kind==='plan'
 s = s.replace("'Meta y acciones en 30 días'];","'Meta y acciones en 30 días','Responsable','Fecha límite','Indicador','Fecha de revisión'];")
 s = s.replace('https://chocomuseo.com/eng/guatemala/antigua/antigua-bean-to-bar/','https://chocomuseo.com/en/guatemala/antigua/').replace('https://nonnalive.com/pages/italy','https://nonnalive.com/')
 s = s.replace("s.m?esc(modules[s.m-1])","s.m?esc(sectionNames[s.m-1])")
-s = s.replace("storage.set('editorial-last',idx)", "idx>0 && storage.set('resume-slide',idx)")
+s = s.replace("storage.set('editorial-last',idx)", "idx>0 && storage.set('resume-tourism-2027',idx)")
 s = re.sub(r"document.addEventListener\('keydown'.*?fit\(\);show\(\);",'''document.addEventListener('keydown', (event) => {
   const overlay = $('#overlay');
   if (overlay.classList.contains('open')) {

@@ -33,14 +33,14 @@ with sync_playwright() as pw:
     for w,h in [(1920,1080),(1366,768),(1280,720),(1024,768)]:
         page.set_viewport_size({'width':w,'height':h})
         page.keyboard.press('Home')
-        for slide in range(1,41):
+        for slide in range(1,29):
             title=page.locator('#slide h1,#slide h2').inner_text()
-            assert page.locator('#count').inner_text()==f'{slide:02d} / 40'
+            assert page.locator('#count').inner_text()==f'{slide:02d} / 28'
             report=geometry(page)
             assert abs(report['w']/report['h']-16/9)<.01 and report['w']<=w+2 and report['h']<=h+2
             if report['problems']:
                 overflow.append((w,h,slide,title,report['problems']))
-            if slide==10:
+            if slide==16:
                 profile = page.get_by_label('Tipo de visitante')
                 assert profile.locator('option').count()==6
                 for option in range(6):
@@ -53,24 +53,44 @@ with sync_playwright() as pw:
                 page.get_by_role('button', name='Ver caso y aplicación').click()
                 assert page.locator('#dialog .caseOfficial').is_visible()
                 page.keyboard.press('Escape')
-                assert page.locator('#count').inner_text()=='10 / 40'
+                assert page.locator('#count').inner_text()=='16 / 28'
+            if slide==21:
+                buttons = page.locator('[data-popcorn]')
+                assert buttons.count()==3
+                for i,price in enumerate(['5.00','6.50','7.00']):
+                    choice = buttons.nth(i)
+                    assert price in choice.inner_text()
+                    choice.press('Enter')
+                    assert choice.get_attribute('aria-pressed')=='true'
+                    assert page.locator('#popcorn-result').inner_text().startswith(choice.locator('span').inner_text())
+                page.locator('#slide h2').focus()
+            if slide==26:
+                buttons = page.locator('[data-territory]')
+                assert buttons.count()==8
+                for button in buttons.all():
+                    button.press('Enter')
+                    assert button.get_attribute('aria-pressed')=='true'
+                    assert page.locator('#territory-panel h3').inner_text()==button.inner_text()
+                    assert page.locator('#territory-panel li').count()==3
+                    assert not geometry(page)['problems']
+                page.locator('#slide h2').focus()
             if args.captures and w==1920:
                 page.locator('#slide img').evaluate_all('(images)=>Promise.all(images.map(img=>img.decode().catch(()=>{})))')
                 page.screenshot(path=str(args.captures/f'{slide:02d}.png'),animations='disabled')
                 photos.update(page.locator('#slide img').evaluate_all('(list)=>Object.fromEntries(list.map(i=>[i.alt, i.naturalWidth]))'))
-            if slide==10:
+            if slide==16:
                 page.get_by_role('button',name='Reiniciar',exact=True).click()
                 assert profile.input_value()=='0'
                 page.locator('#slide h2').focus()
-            if slide!=40:
+            if slide!=28:
                 page.keyboard.press('Space' if slide==1 else 'ArrowRight')
     page.get_by_role('button',name='Índice',exact=True).click()
-    page.get_by_role('button',name='Soportes físicos',exact=True).click()
-    assert page.locator('#count').inner_text()=='21 / 40'
+    page.get_by_role('button',name='Explorador de Carazo',exact=True).click()
+    assert page.locator('#count').inner_text()=='26 / 28'
     page.reload(wait_until='domcontentloaded')
     page.get_by_role('button',name='Índice',exact=True).click()
-    page.get_by_role('button',name='Continuar desde la diapositiva 21',exact=True).click()
-    assert page.locator('#count').inner_text()=='21 / 40'
+    page.get_by_role('button',name='Continuar desde la diapositiva 26',exact=True).click()
+    assert page.locator('#count').inner_text()=='26 / 28'
     page.locator('[data-action=full]').click()
     assert page.evaluate('Boolean(document.fullscreenElement)')
     page.locator('[data-action=full]').click()
@@ -127,7 +147,7 @@ with sync_playwright() as pw:
             assert page.locator('#result').inner_text().strip()
         checked.append(label)
         page.locator('.footer [data-action=returnCore]').click()
-        assert page.locator('#count').inner_text()=='21 / 40'
+        assert page.locator('#count').inner_text()=='26 / 28'
         page.locator('.footer [data-action=activities]').click()
     page.locator('#dialog [data-action=teams]').click()
     page.locator('#dialog [data-score="0:1"]').click()
@@ -139,10 +159,10 @@ with sync_playwright() as pw:
     if args.url.startswith('file:'):
         page.context.set_offline(True)
         page.reload(wait_until='domcontentloaded')
-        assert page.locator('#count').inner_text()=='01 / 40'
+        assert page.locator('#count').inner_text()=='01 / 28'
         page.keyboard.press('ArrowRight')
-        assert page.locator('#count').inner_text()=='02 / 40'
+        assert page.locator('#count').inner_text()=='02 / 28'
     browser.close()
-print(json.dumps({'slides':40,'resolutions':4,'checks':160,'activities':checked,'overflow':overflow,
+print(json.dumps({'slides':28,'resolutions':4,'checks':112,'activities':checked,'overflow':overflow,
                   'errors':errors,'photos':photos},ensure_ascii=True))
 assert not errors and not overflow

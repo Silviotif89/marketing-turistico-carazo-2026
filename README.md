@@ -1,10 +1,10 @@
 # Marketing turístico aplicado · Carazo 2026
 
-Capacitación del Instituto Nicaragüense de Turismo, facilitada por MSc. Silvio Leonardo Rodríguez Tiffer.
+Capacitación del Instituto Nicaragüense de Turismo, facilitada por MSc. Silvio Leonardo Rodríguez Tiffer. Esta edición presenta tendencias de 2027, datos digitales de Nicaragua, diseño de experiencias, psicología de la decisión, recorrido del comprador y un explorador de los ocho municipios de Carazo.
 
 - [Abrir la presentación](https://silviotif89.github.io/marketing-turistico-carazo-2026/)
 - Usá las flechas o Espacio para avanzar, F para pantalla completa y Esc para cerrar un menú. Usá Índice para saltar a un bloque, volver al último punto guardado y consultar las fuentes.
-- Actividades reúne los ejercicios de la versión didáctica. El botón «Volver a la diapositiva» regresa al punto de partida.
+- Actividades reúne los 22 ejercicios de la versión didáctica. El botón «Volver a la diapositiva» regresa al punto de partida. La secuencia principal incluye el selector de perfiles, una votación sobre tamaños de palomitas y el explorador territorial.
 - Descargá `index.html` y abrilo en un navegador para proyectar sin conexión. Las fotografías enlazadas se sustituyen por ilustraciones cuando no están disponibles. Las referencias externas requieren internet.
 
 ## Mantenimiento
