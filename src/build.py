@@ -19,6 +19,8 @@ for line in (here / 'slides.txt').read_text(encoding='utf-8').splitlines():
     photo = next((part for part in parts if part in ('coast','coffee','culture')), None)
     slides.append(dict(m=int(section), title=title, lead=lead, type='editorial',
                        data=dict(layout=layout,items=items,foot=' '.join(footer),photoKey=photo)))
+    if layout == 'profiles':
+        slides[-1]['data']['kind'] = 'profiles'
 assert len(slides) == 40
 
 start = source.index("const modules=")
@@ -65,6 +67,7 @@ else if(s.type==='sim') b=simHTML(d.kind);
 content=head+`<div class="body">${b}</div>`;}
 """ + s[end:]
 s = s.replace("storage.set('last',idx);","if (inCore) storage.set('editorial-last',idx); $('[data-action=returnCore]').hidden=inCore;")
+s = s.replace("if(s.type==='sim')initSim(s.data.kind);", "if(s.type==='sim' || s.data.layout==='profiles')initSim(s.data.kind);")
 s = s.replace('const w=innerWidth,h=innerHeight,f=Math.min(w/1440,h/810)','const w=innerWidth,h=innerHeight,f=Math.min(w/1920,h/1080)').replace('(w-1440*f)/2','(w-1920*f)/2').replace('(h-810*f)/2','(h-1080*f)/2')
 s = s.replace("activityMode=true;go(Number(d.activity))", "if (idx<CORE) lastCore=idx;activityMode=true;go(Number(d.activity))")
 s = s.replace("closeDialog();show()}function toast","closeDialog();show();$('#slide h1,#slide h2')?.focus({preventScroll:true})}function toast")

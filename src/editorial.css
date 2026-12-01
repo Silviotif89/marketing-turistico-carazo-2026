@@ -67,6 +67,25 @@ body{font-family:"Segoe UI",Calibri,sans-serif}
 .ed .ed-actions{display:flex;gap:16px;margin-top:16px}
 .ed-actions button{background:#184a42;color:#fffdf5;font-size:25px;padding:12px 20px;border-radius:4px}
 .ed-actions button:hover{background:#296859}
+.ed-profiles-page .ed-main{padding-top:24px;gap:12px}
+.ed-profiles-page .internationalLab{height:533px;grid-template-columns:.86fr 1.45fr;gap:30px}
+.ed-profiles-page :is(.profileSide,.globalSide){padding:26px 30px;gap:16px}
+.ed-profiles-page .labKicker,.ed-profiles-page .globalKicker{font-size:17px}
+.ed-profiles-page .field label{font-size:22px}
+.ed-profiles-page .profileSide select{font-size:26px}
+.ed-profiles-page .profileFacts{gap:12px}
+.ed-profiles-page .profileFacts h3{font-size:36px}
+.ed-profiles-page .profileFact small,.ed-profiles-page .profileHint{font-size:18px}
+.ed-profiles-page .profileFact p{font-size:25px}
+.ed-profiles-page .caseCountry{font-size:18px}
+.ed-profiles-page .caseCopy h3{font-size:39px}
+.ed-profiles-page .caseBusiness,.ed-profiles-page .caseSummary{font-size:23px}
+.ed-profiles-page .caseCategory,.ed-profiles-page .caseView{font-size:16px}
+.ed-profiles-page .globalBottom p,.ed-profiles-page .globalBottom button{font-size:21px}
+.ed-profiles-page .internationalFoot,.ed-profiles-page .internationalFoot button{font-size:20px}
+.ed-profiles-page .ed-foot{margin-top:0;font-size:23px}
+.ed-profiles-page .ed-actions{margin-top:0}
+.ed-profiles-page .ed-actions button{font-size:21px;padding:9px 15px}
 .ed .ed-sources{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .ed-sources a{display:block;color:#124f48;font-size:23px;padding:15px;border-bottom:1px solid #aac0b2}
 /* Projector controls and the original activity workspace */

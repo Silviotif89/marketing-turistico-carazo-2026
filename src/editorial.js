@@ -57,6 +57,8 @@ function renderEditorial(slide, slideNumber) {
     body = `<div class="ed-scenes">${items.map((item,i)=>'<div>'+terrace(i===1)+editorialItem(item,layout)+'</div>').join('')}</div>`;
   } else if (layout === 'service') {
     body = `<div class="ed-service"><div>${itemsHtml}</div><div class="ed-impact">${esc(foot)}</div></div>`;
+  } else if (layout === 'profiles') {
+    body = simHTML('profiles');
   } else {
     body = `<div class="ed-${layout}">${itemsHtml}</div>`;
   }

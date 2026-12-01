@@ -40,10 +40,28 @@ with sync_playwright() as pw:
             assert abs(report['w']/report['h']-16/9)<.01 and report['w']<=w+2 and report['h']<=h+2
             if report['problems']:
                 overflow.append((w,h,slide,title,report['problems']))
+            if slide==10:
+                profile = page.get_by_label('Tipo de visitante')
+                assert profile.locator('option').count()==6
+                for option in range(6):
+                    profile.select_option(index=option)
+                    assert page.locator('#profileFacts h3').inner_text()==profile.locator('option:checked').inner_text()
+                    assert page.locator('.globalKicker').inner_text().endswith(f'{option+1:02d} / 06')
+                    report=geometry(page)
+                    assert not report['problems'], report
+                assert 'Nonna Nerina' in page.locator('#result').inner_text()
+                page.get_by_role('button', name='Ver caso y aplicación').click()
+                assert page.locator('#dialog .caseOfficial').is_visible()
+                page.keyboard.press('Escape')
+                assert page.locator('#count').inner_text()=='10 / 40'
             if args.captures and w==1920:
                 page.locator('#slide img').evaluate_all('(images)=>Promise.all(images.map(img=>img.decode().catch(()=>{})))')
                 page.screenshot(path=str(args.captures/f'{slide:02d}.png'),animations='disabled')
                 photos.update(page.locator('#slide img').evaluate_all('(list)=>Object.fromEntries(list.map(i=>[i.alt, i.naturalWidth]))'))
+            if slide==10:
+                page.get_by_role('button',name='Reiniciar',exact=True).click()
+                assert profile.input_value()=='0'
+                page.locator('#slide h2').focus()
             if slide!=40:
                 page.keyboard.press('Space' if slide==1 else 'ArrowRight')
     page.get_by_role('button',name='Índice',exact=True).click()
