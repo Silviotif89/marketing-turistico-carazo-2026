@@ -5,6 +5,7 @@ const references = [
   ['Bitner (1992) · Servicescapes','https://journals.sagepub.com/doi/10.1177/002224299205600205'],
   ['Pine y Gilmore (1998) · Welcome to the Experience Economy','https://hbr.org/1998/07/welcome-to-the-experience-economy'],
   ['Schmitt (1999) · Experiential Marketing','https://www.tandfonline.com/doi/10.1362/026725799784870496'],
+  ['Booms y Bitner (1981) · Marketing Strategies and Organization Structures for Service Firms','https://books.google.com/books/about/Marketing_Strategies_and_Organization_St.html?id=JD1qMwAACAAJ'],
   ['INTUR · Mapa Nacional de Turismo de Carazo','https://www.mapanicaragua.com/carazo/'],
   ['INTUR · Directorio de atractivos de Carazo','https://www.mapanicaragua.com/atractivos-turisticos-de-carazo/'],
   ['Nonna Live · Italia','https://nonnalive.com/'],

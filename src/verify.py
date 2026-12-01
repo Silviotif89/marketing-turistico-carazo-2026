@@ -72,10 +72,12 @@ with sync_playwright() as pw:
             assert page.locator('#dialog a').count()>=2
             page.keyboard.press('Escape')
         if exercise=='profiles':
-            page.locator('#profile').select_option(index=1)
-            page.locator('#slide [data-global-case]').last.click()
-            assert page.locator('#dialog .caseOfficial').is_visible()
-            page.keyboard.press('Escape')
+            for profile in range(6):
+                page.locator('#profile').select_option(index=profile)
+                page.locator('#slide [data-global-case]').last.click()
+                assert page.locator('#dialog .caseOfficial').is_visible()
+                photos.update(page.locator('#dialog img').evaluate_all('async images=>Object.fromEntries(await Promise.all(images.map(async i=>{await i.decode().catch(()=>{});return [i.alt,i.naturalWidth]})))'))
+                page.keyboard.press('Escape')
         if exercise=='compare':
             page.locator('#slide [data-compare]').first.click()
             assert 'Elegiste' in page.locator('#compareFeedback').inner_text()
