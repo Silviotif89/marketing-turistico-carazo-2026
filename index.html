@@ -286,6 +286,8 @@ button[hidden]{display:none!important}
 }
 
 
+
+.ed-networks-page .ed-main{justify-content:flex-start;gap:12px}.net-tabs{display:flex;gap:12px;margin:8px 0 18px}.net-tabs button{flex:1;border:1px solid #b9cbc3;border-radius:6px;font-size:22px;padding:14px 10px}.net-tabs button[aria-pressed=true]{background:#174d48;color:#fff}.net-panel{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;border-top:2px solid #91b1a4;padding-top:22px}.net-panel h3{font-size:32px;margin-bottom:12px}.net-panel p{font-size:22px;line-height:1.4;margin-bottom:15px}.net-example{background:#e7ecdf;padding:16px;border-left:4px solid #ac744c}.net-stats{display:grid;grid-template-columns:1fr 1fr;gap:15px}.net-stat{padding:20px;background:#fffdf8;border:1px solid #bdcec1}.net-stat strong{display:block;font-size:39px;color:#174d48;margin:10px 0}.net-stat small{font-size:17px;line-height:1.4;display:block}.net-note{font-size:17px!important;margin-top:15px}.net-source{font-size:16px;display:block;margin-top:9px;color:#174d48}.net-challenge{display:flex;align-items:center;gap:14px;margin-top:15px}.net-challenge button{font-size:18px}.net-challenge span{font-size:18px}.net-disclaimer{font-size:16px!important;margin-top:12px!important}
 </style></head><body><div class="deck-viewport"><main id="frame" class="frame deck-stage" aria-label="Presentación de marketing turístico"><section id="slide" class="slide"></section><div class="progress"><span id="progress"></span></div><footer class="footer"><span class="brand">INTUR · CARAZO</span><div class="controls"><button data-action="menu">Índice</button><button data-action="activities">Actividades</button><button data-action="timer">Tiempo <span id="timerSmall"></span></button><button data-action="returnCore" hidden>← Volver a la diapositiva</button><button data-action="full">⛶ Pantalla completa</button></div><div class="controls"><button id="prev" data-action="prev" aria-label="Anterior">←</button><span class="count" id="count" aria-live="polite"></span><button id="next" data-action="next" aria-label="Siguiente">→</button></div></footer><div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div id="dialog" class="dialog"></div></div><div id="toast" class="toast" role="status"></div></main></div><div id="printPlan"></div><script>
 'use strict';
 /* Editorial slide layouts. Activity rendering stays in the original engine. */
@@ -357,6 +359,18 @@ document.addEventListener('click', event => {
   }
 });
 
+
+const networkData=[
+ {name:'Facebook',role:'Construir comunidad y confianza',use:'Combiná publicaciones, videos, recomendaciones y conversaciones en grupos pertinentes.',example:'Publicá una experiencia familiar en Carazo con fotos reales, ubicación y una invitación a consultar.',ni:'4,00 millones',world:'2.320 millones',kind:'Alcance publicitario potencial · oct. 2026',source:'facebook',signal:'Revisá consultas útiles y visitas al perfil, además de reacciones.'},
+ {name:'TikTok',role:'Despertar curiosidad con video breve',use:'Mostrá procesos, personas y experiencias con una historia clara desde los primeros segundos.',example:'Grabá cómo se prepara un plato local: inicio atractivo, proceso y resultado. Cerrá con dónde probarlo.',ni:'5,17 millones',world:'2.330 millones',kind:'Alcance publicitario potencial · 18+ · oct. 2026',source:'tiktok',signal:'Revisá retención del video, visitas al perfil y consultas.'},
+ {name:'Instagram',role:'Inspirar y mostrar la experiencia',use:'Usá Reels para descubrir, carruseles para explicar e historias para conversar y resolver dudas.',example:'Prepará un carrusel de una escapada en Carazo: experiencia, qué incluye, cómo llegar y contacto.',ni:'1,40 millones',world:'1.960 millones',kind:'Alcance publicitario potencial · oct. 2026',source:'instagram',signal:'Revisá guardados, compartidos y mensajes con intención de visita.'},
+ {name:'YouTube',role:'Explicar y ayudar a planificar',use:'Creá guías que respondan preguntas, recorridos y demostraciones; los Shorts también permiten presentar una experiencia breve.',example:'Publicá una guía de visita: recorrido, qué llevar y recomendaciones comprobadas. Indicá cuándo verificaste los datos.',ni:'3,42 millones',world:'2.770 millones',kind:'Alcance publicitario potencial · oct. 2026',source:'youtube',signal:'Revisá tiempo de reproducción y preguntas que muestran interés real.'},
+ {name:'WhatsApp',role:'Atender y confirmar lo acordado',use:'Usá WhatsApp Business para responder consultas, organizar conversaciones y compartir información del servicio.',example:'Respondé una consulta con fecha, cupo, precio total, qué incluye, ubicación y condiciones. Confirmá la reserva por escrito.',ni:'Sin cifra comparable',world:'Más de 3.000 millones',kind:'Usuarios reportados por Meta · 23 sep. 2025',source:null,signal:'Revisá tiempo de respuesta, consultas resueltas y reservas confirmadas.'}
+];
+let networkSelected=0;
+function networkExplorer(){const d=networkData[networkSelected];return `<div class="net-tabs" aria-label="Elegir red social">${networkData.map((n,i)=>`<button data-network="${i}" aria-pressed="${i===networkSelected}">${n.name}</button>`).join('')}</div><div class="net-panel" aria-live="polite"><div><h3>${d.role}</h3><p>${d.use}</p><p class="net-example"><b>Aplicación en Carazo:</b> ${d.example}</p><p>${d.signal}</p></div><div><div class="net-stats"><div class="net-stat">Nicaragua<strong>${d.ni}</strong><small>${d.source?d.kind:'No encontré un total nacional público verificable y comparable de usuarios activos. No se estima a partir de otras redes.'}</small></div><div class="net-stat">Mundo, incluye Nicaragua<strong>${d.world}</strong><small>${d.kind}</small></div></div><p class="net-note">${d.source?'Estas cifras estiman cuentas alcanzables con anuncios; no son un censo de personas ni usuarios activos mensuales. No se suman entre redes.':'El dato mundial de Meta es un hito publicado en 2025; no se presenta como una medición de diciembre de 2026.'}</p>${d.source?`<a class="net-source" href="https://datareportal.com/reports/digital-2027-nicaragua" target="_blank" rel="noopener">Fuente Nicaragua: DataReportal · Digital 2027 ↗</a><a class="net-source" href="https://datareportal.com/essential-${d.source}-stats" target="_blank" rel="noopener">Fuente mundial: DataReportal ↗</a>`:`<a class="net-source" href="https://about.fb.com/news/2025/09/introducing-message-translations-whatsapp/" target="_blank" rel="noopener">Fuente mundial: Meta · 23/09/2025 ↗</a>`}</div></div><div class="net-challenge"><button data-network-challenge>Aplicalo a tu negocio →</button><span id="net-answer">Elegí una red según la tarea que necesitás resolver.</span></div><p class="net-disclaimer">Consulta: 1 de diciembre de 2026. “Digital 2027” utiliza datos de octubre de 2026. Una misma persona puede usar varias redes. TikTok puede incluir duplicación: su cifra supera la estimación nacional de internautas.</p>`}
+document.addEventListener('click',event=>{const b=event.target.closest('[data-network]');if(b){networkSelected=Number(b.dataset.network);document.querySelector('.ed-main').innerHTML=networkExplorer();document.querySelector(`[data-network="${networkSelected}"]`).focus()}if(event.target.closest('[data-network-challenge]'))document.querySelector('#net-answer').textContent='Tu turno: ¿qué publicarías en '+networkData[networkSelected].name+' y qué resultado concreto revisarías?'});
+
 function editorialPhoto(key, cover = false) {
   const [url, caption] = pics[key];
   return `<figure class="ed-photo ${cover ? 'ed-hero-art' : ''}">${art()}<img src="${esc(url)}" alt="${esc(caption)}" onerror="this.hidden=true; this.nextElementSibling.textContent='Ilustración del paisaje costero';"><figcaption>${esc(caption)} · INTUR</figcaption></figure>`;
@@ -398,6 +412,8 @@ function renderEditorial(slide, slideNumber) {
     body = `<div class="ed-scenes">${items.map((item,i)=>'<div>'+terrace(i===1)+editorialItem(item,layout)+'</div>').join('')}</div>`;
   } else if (layout === 'service') {
     body = `<div class="ed-service"><div>${itemsHtml}</div><div class="ed-impact">${esc(foot)}</div></div>`;
+  } else if (layout === 'networks') {
+    body = networkExplorer();
   } else if (layout === 'profiles') {
     body = simHTML('profiles');
   } else if (layout === 'territory') {
@@ -417,7 +433,7 @@ function renderEditorial(slide, slideNumber) {
     const dest = S.findIndex((candidate,i)=>i>=CORE && (candidate.data.kind===key || candidate.type===key));
     return `<button data-activity="${dest}">${esc(label)} ↗</button>`;
   }).join('');
-  return head + `<h2 class="ed-title" tabindex="-1">${esc(title)}</h2><p class="ed-lead">${esc(lead)}</p><div class="ed-main">${body}${foot && layout!=='service' ? `<p class="ed-foot">${esc(foot)}</p>` : ''}${buttons ? `<div class="ed-actions">${buttons}</div>` : ''}</div>`;
+  return head + `<h2 class="ed-title" tabindex="-1">${esc(title)}</h2><p class="ed-lead">${esc(lead)}</p><div class="ed-main">${body}${foot && layout!=='service' && layout!=='networks' ? `<p class="ed-foot">${esc(foot)}</p>` : ''}${buttons ? `<div class="ed-actions">${buttons}</div>` : ''}</div>`;
 }
 
 function sourceDialog() {
@@ -569,10 +585,10 @@ const lectureSlides = [
   {
     "m": 1,
     "title": "De un video a una reserva",
-    "lead": "Cada canal resuelve una tarea en el recorrido del cliente.",
+    "lead": "Elegí una red: descubrí para qué sirve, su audiencia y cómo usarla en Carazo.",
     "type": "editorial",
     "data": {
-      "layout": "flow",
+      "layout": "networks",
       "items": [
         [
           "Redes",
